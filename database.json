@@ -1,0 +1,2406 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Умное ЖКХ · демонстрационная база",
+    "seedDate": "2026-12-05",
+    "dataType": "synthetic",
+    "territorySource": "https://39.rosstat.gov.ru/list_of_municipalities",
+    "citySource": "https://www.klgd.ru/docs/norms/texts/re140_09.php"
+  },
+  "territories": [
+    {
+      "id": "len",
+      "name": "Ленинградский район",
+      "city": "Калининград",
+      "municipality": "Город Калининград",
+      "kind": "city",
+      "zone": "north",
+      "neighbors": [
+        "cen",
+        "mos",
+        "gur"
+      ]
+    },
+    {
+      "id": "mos",
+      "name": "Московский район",
+      "city": "Калининград",
+      "municipality": "Город Калининград",
+      "kind": "city",
+      "zone": "south",
+      "neighbors": [
+        "len",
+        "cen",
+        "gur",
+        "bagr"
+      ]
+    },
+    {
+      "id": "cen",
+      "name": "Центральный район",
+      "city": "Калининград",
+      "municipality": "Город Калининград",
+      "kind": "city",
+      "zone": "west",
+      "neighbors": [
+        "len",
+        "mos",
+        "gur",
+        "zel",
+        "svet"
+      ]
+    },
+    {
+      "id": "bagr",
+      "name": "Багратионовский муниципальный округ",
+      "city": "Багратионовск",
+      "municipality": "Багратионовский муниципальный округ",
+      "kind": "municipal",
+      "zone": "south",
+      "neighbors": [
+        "mos",
+        "gur",
+        "lad",
+        "mam",
+        "prav"
+      ]
+    },
+    {
+      "id": "gvard",
+      "name": "Гвардейский муниципальный округ",
+      "city": "Гвардейск",
+      "municipality": "Гвардейский муниципальный округ",
+      "kind": "municipal",
+      "zone": "center",
+      "neighbors": [
+        "gur",
+        "pol",
+        "prav",
+        "chern"
+      ]
+    },
+    {
+      "id": "gur",
+      "name": "Гурьевский муниципальный округ",
+      "city": "Гурьевск",
+      "municipality": "Гурьевский муниципальный округ",
+      "kind": "municipal",
+      "zone": "north",
+      "neighbors": [
+        "len",
+        "cen",
+        "mos",
+        "zel",
+        "pol",
+        "gvard",
+        "bagr"
+      ]
+    },
+    {
+      "id": "zel",
+      "name": "Зеленоградский муниципальный округ",
+      "city": "Зеленоградск",
+      "municipality": "Зеленоградский муниципальный округ",
+      "kind": "municipal",
+      "zone": "coast",
+      "neighbors": [
+        "cen",
+        "gur",
+        "svetg",
+        "pion",
+        "yant",
+        "svet",
+        "balt"
+      ]
+    },
+    {
+      "id": "kras",
+      "name": "Краснознаменский муниципальный округ",
+      "city": "Краснознаменск",
+      "municipality": "Краснознаменский муниципальный округ",
+      "kind": "municipal",
+      "zone": "east",
+      "neighbors": [
+        "nem",
+        "nest",
+        "gusev"
+      ]
+    },
+    {
+      "id": "nem",
+      "name": "Неманский муниципальный округ",
+      "city": "Неман",
+      "municipality": "Неманский муниципальный округ",
+      "kind": "municipal",
+      "zone": "east",
+      "neighbors": [
+        "chern",
+        "slav",
+        "sog",
+        "kras"
+      ]
+    },
+    {
+      "id": "nest",
+      "name": "Нестеровский муниципальный округ",
+      "city": "Нестеров",
+      "municipality": "Нестеровский муниципальный округ",
+      "kind": "municipal",
+      "zone": "east",
+      "neighbors": [
+        "kras",
+        "gusev"
+      ]
+    },
+    {
+      "id": "oz",
+      "name": "Озерский муниципальный округ",
+      "city": "Озёрск",
+      "municipality": "Озерский муниципальный округ",
+      "kind": "municipal",
+      "zone": "east",
+      "neighbors": [
+        "prav",
+        "chern",
+        "gusev"
+      ]
+    },
+    {
+      "id": "pol",
+      "name": "Полесский муниципальный округ",
+      "city": "Полесск",
+      "municipality": "Полесский муниципальный округ",
+      "kind": "municipal",
+      "zone": "center",
+      "neighbors": [
+        "gur",
+        "gvard",
+        "slav"
+      ]
+    },
+    {
+      "id": "prav",
+      "name": "Правдинский муниципальный округ",
+      "city": "Правдинск",
+      "municipality": "Правдинский муниципальный округ",
+      "kind": "municipal",
+      "zone": "south",
+      "neighbors": [
+        "bagr",
+        "gvard",
+        "chern",
+        "oz"
+      ]
+    },
+    {
+      "id": "slav",
+      "name": "Славский муниципальный округ",
+      "city": "Славск",
+      "municipality": "Славский муниципальный округ",
+      "kind": "municipal",
+      "zone": "east",
+      "neighbors": [
+        "pol",
+        "sog",
+        "nem"
+      ]
+    },
+    {
+      "id": "chern",
+      "name": "Черняховский муниципальный округ",
+      "city": "Черняховск",
+      "municipality": "Черняховский муниципальный округ",
+      "kind": "municipal",
+      "zone": "center",
+      "neighbors": [
+        "gvard",
+        "prav",
+        "oz",
+        "gusev",
+        "nem"
+      ]
+    },
+    {
+      "id": "balt",
+      "name": "Балтийский городской округ",
+      "city": "Балтийск",
+      "municipality": "Балтийский городской округ",
+      "kind": "urban",
+      "zone": "west",
+      "neighbors": [
+        "zel",
+        "yant",
+        "svet"
+      ]
+    },
+    {
+      "id": "gusev",
+      "name": "Гусевский городской округ",
+      "city": "Гусев",
+      "municipality": "Гусевский городской округ",
+      "kind": "urban",
+      "zone": "east",
+      "neighbors": [
+        "chern",
+        "kras",
+        "nest",
+        "oz"
+      ]
+    },
+    {
+      "id": "lad",
+      "name": "Ладушкинский городской округ",
+      "city": "Ладушкин",
+      "municipality": "Ладушкинский городской округ",
+      "kind": "urban",
+      "zone": "south",
+      "neighbors": [
+        "bagr",
+        "mam"
+      ]
+    },
+    {
+      "id": "mam",
+      "name": "Мамоновский городской округ",
+      "city": "Мамоново",
+      "municipality": "Мамоновский городской округ",
+      "kind": "urban",
+      "zone": "south",
+      "neighbors": [
+        "bagr",
+        "lad"
+      ]
+    },
+    {
+      "id": "pion",
+      "name": "Пионерский городской округ",
+      "city": "Пионерский",
+      "municipality": "Пионерский городской округ",
+      "kind": "urban",
+      "zone": "coast",
+      "neighbors": [
+        "zel",
+        "svetg"
+      ]
+    },
+    {
+      "id": "svet",
+      "name": "Светловский городской округ",
+      "city": "Светлый",
+      "municipality": "Светловский городской округ",
+      "kind": "urban",
+      "zone": "west",
+      "neighbors": [
+        "cen",
+        "zel",
+        "balt"
+      ]
+    },
+    {
+      "id": "sog",
+      "name": "Советский городской округ",
+      "city": "Советск",
+      "municipality": "Советский городской округ",
+      "kind": "urban",
+      "zone": "east",
+      "neighbors": [
+        "slav",
+        "nem"
+      ]
+    },
+    {
+      "id": "svetg",
+      "name": "Светлогорский городской округ",
+      "city": "Светлогорск",
+      "municipality": "Светлогорский городской округ",
+      "kind": "urban",
+      "zone": "coast",
+      "neighbors": [
+        "zel",
+        "pion",
+        "yant"
+      ]
+    },
+    {
+      "id": "yant",
+      "name": "Янтарный городской округ",
+      "city": "Янтарный",
+      "municipality": "Янтарный городской округ",
+      "kind": "urban",
+      "zone": "coast",
+      "neighbors": [
+        "zel",
+        "svetg",
+        "balt"
+      ]
+    }
+  ],
+  "inspectors": [
+    {
+      "id": "i-len",
+      "name": "Анна Векторова",
+      "territoryId": "len",
+      "email": "inspector.len@example.invalid"
+    },
+    {
+      "id": "i-mos",
+      "name": "Дмитрий Маяков",
+      "territoryId": "mos",
+      "email": "inspector.mos@example.invalid"
+    },
+    {
+      "id": "i-cen",
+      "name": "Елена Ладова",
+      "territoryId": "cen",
+      "email": "inspector.cen@example.invalid"
+    },
+    {
+      "id": "i-bagr",
+      "name": "Павел Кедров",
+      "territoryId": "bagr",
+      "email": "inspector.bagr@example.invalid"
+    },
+    {
+      "id": "i-gvard",
+      "name": "Ирина Речная",
+      "territoryId": "gvard",
+      "email": "inspector.gvard@example.invalid"
+    },
+    {
+      "id": "i-gur",
+      "name": "Максим Ветров",
+      "territoryId": "gur",
+      "email": "inspector.gur@example.invalid"
+    },
+    {
+      "id": "i-zel",
+      "name": "Ольга Соснова",
+      "territoryId": "zel",
+      "email": "inspector.zel@example.invalid"
+    },
+    {
+      "id": "i-kras",
+      "name": "Артём Мостов",
+      "territoryId": "kras",
+      "email": "inspector.kras@example.invalid"
+    },
+    {
+      "id": "i-nem",
+      "name": "Вера Невская",
+      "territoryId": "nem",
+      "email": "inspector.nem@example.invalid"
+    },
+    {
+      "id": "i-nest",
+      "name": "Илья Озёрный",
+      "territoryId": "nest",
+      "email": "inspector.nest@example.invalid"
+    },
+    {
+      "id": "i-oz",
+      "name": "Софья Лесная",
+      "territoryId": "oz",
+      "email": "inspector.oz@example.invalid"
+    },
+    {
+      "id": "i-pol",
+      "name": "Роман Полевой",
+      "territoryId": "pol",
+      "email": "inspector.pol@example.invalid"
+    },
+    {
+      "id": "i-prav",
+      "name": "Нина Берегова",
+      "territoryId": "prav",
+      "email": "inspector.prav@example.invalid"
+    },
+    {
+      "id": "i-slav",
+      "name": "Виктор Ясный",
+      "territoryId": "slav",
+      "email": "inspector.slav@example.invalid"
+    },
+    {
+      "id": "i-chern",
+      "name": "Алина Северова",
+      "territoryId": "chern",
+      "email": "inspector.chern@example.invalid"
+    },
+    {
+      "id": "i-balt",
+      "name": "Алексей Волнов",
+      "territoryId": "balt",
+      "email": "inspector.balt@example.invalid"
+    },
+    {
+      "id": "i-gusev",
+      "name": "Дарья Луговая",
+      "territoryId": "gusev",
+      "email": "inspector.gusev@example.invalid"
+    },
+    {
+      "id": "i-lad",
+      "name": "Глеб Тихонов",
+      "territoryId": "lad",
+      "email": "inspector.lad@example.invalid"
+    },
+    {
+      "id": "i-mam",
+      "name": "Мария Горная",
+      "territoryId": "mam",
+      "email": "inspector.mam@example.invalid"
+    },
+    {
+      "id": "i-pion",
+      "name": "Кирилл Лучин",
+      "territoryId": "pion",
+      "email": "inspector.pion@example.invalid"
+    },
+    {
+      "id": "i-svet",
+      "name": "Юлия Камнева",
+      "territoryId": "svet",
+      "email": "inspector.svet@example.invalid"
+    },
+    {
+      "id": "i-sog",
+      "name": "Сергей Заречный",
+      "territoryId": "sog",
+      "email": "inspector.sog@example.invalid"
+    },
+    {
+      "id": "i-svetg",
+      "name": "Татьяна Светлова",
+      "territoryId": "svetg",
+      "email": "inspector.svetg@example.invalid"
+    },
+    {
+      "id": "i-yant",
+      "name": "Никита Янтарев",
+      "territoryId": "yant",
+      "email": "inspector.yant@example.invalid"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "uk-len",
+      "type": "УК",
+      "name": "УК «Демо-Калининград»",
+      "email": "uk.len@example.invalid",
+      "territoryId": "len"
+    },
+    {
+      "id": "oms-len",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Ленинградский район",
+      "email": "omsu.len@example.invalid",
+      "territoryId": "len"
+    },
+    {
+      "id": "uk-mos",
+      "type": "УК",
+      "name": "УК «Демо-Калининград»",
+      "email": "uk.mos@example.invalid",
+      "territoryId": "mos"
+    },
+    {
+      "id": "oms-mos",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Московский район",
+      "email": "omsu.mos@example.invalid",
+      "territoryId": "mos"
+    },
+    {
+      "id": "uk-cen",
+      "type": "УК",
+      "name": "УК «Демо-Калининград»",
+      "email": "uk.cen@example.invalid",
+      "territoryId": "cen"
+    },
+    {
+      "id": "oms-cen",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Центральный район",
+      "email": "omsu.cen@example.invalid",
+      "territoryId": "cen"
+    },
+    {
+      "id": "uk-bagr",
+      "type": "УК",
+      "name": "УК «Демо-Багратионовск»",
+      "email": "uk.bagr@example.invalid",
+      "territoryId": "bagr"
+    },
+    {
+      "id": "oms-bagr",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Багратионовский муниципальный округ",
+      "email": "omsu.bagr@example.invalid",
+      "territoryId": "bagr"
+    },
+    {
+      "id": "uk-gvard",
+      "type": "УК",
+      "name": "УК «Демо-Гвардейск»",
+      "email": "uk.gvard@example.invalid",
+      "territoryId": "gvard"
+    },
+    {
+      "id": "oms-gvard",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Гвардейский муниципальный округ",
+      "email": "omsu.gvard@example.invalid",
+      "territoryId": "gvard"
+    },
+    {
+      "id": "uk-gur",
+      "type": "УК",
+      "name": "УК «Демо-Гурьевск»",
+      "email": "uk.gur@example.invalid",
+      "territoryId": "gur"
+    },
+    {
+      "id": "oms-gur",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Гурьевский муниципальный округ",
+      "email": "omsu.gur@example.invalid",
+      "territoryId": "gur"
+    },
+    {
+      "id": "uk-zel",
+      "type": "УК",
+      "name": "УК «Демо-Зеленоградск»",
+      "email": "uk.zel@example.invalid",
+      "territoryId": "zel"
+    },
+    {
+      "id": "oms-zel",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Зеленоградский муниципальный округ",
+      "email": "omsu.zel@example.invalid",
+      "territoryId": "zel"
+    },
+    {
+      "id": "uk-kras",
+      "type": "УК",
+      "name": "УК «Демо-Краснознаменск»",
+      "email": "uk.kras@example.invalid",
+      "territoryId": "kras"
+    },
+    {
+      "id": "oms-kras",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Краснознаменский муниципальный округ",
+      "email": "omsu.kras@example.invalid",
+      "territoryId": "kras"
+    },
+    {
+      "id": "uk-nem",
+      "type": "УК",
+      "name": "УК «Демо-Неман»",
+      "email": "uk.nem@example.invalid",
+      "territoryId": "nem"
+    },
+    {
+      "id": "oms-nem",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Неманский муниципальный округ",
+      "email": "omsu.nem@example.invalid",
+      "territoryId": "nem"
+    },
+    {
+      "id": "uk-nest",
+      "type": "УК",
+      "name": "УК «Демо-Нестеров»",
+      "email": "uk.nest@example.invalid",
+      "territoryId": "nest"
+    },
+    {
+      "id": "oms-nest",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Нестеровский муниципальный округ",
+      "email": "omsu.nest@example.invalid",
+      "territoryId": "nest"
+    },
+    {
+      "id": "uk-oz",
+      "type": "УК",
+      "name": "УК «Демо-Озёрск»",
+      "email": "uk.oz@example.invalid",
+      "territoryId": "oz"
+    },
+    {
+      "id": "oms-oz",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Озерский муниципальный округ",
+      "email": "omsu.oz@example.invalid",
+      "territoryId": "oz"
+    },
+    {
+      "id": "uk-pol",
+      "type": "УК",
+      "name": "УК «Демо-Полесск»",
+      "email": "uk.pol@example.invalid",
+      "territoryId": "pol"
+    },
+    {
+      "id": "oms-pol",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Полесский муниципальный округ",
+      "email": "omsu.pol@example.invalid",
+      "territoryId": "pol"
+    },
+    {
+      "id": "uk-prav",
+      "type": "УК",
+      "name": "УК «Демо-Правдинск»",
+      "email": "uk.prav@example.invalid",
+      "territoryId": "prav"
+    },
+    {
+      "id": "oms-prav",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Правдинский муниципальный округ",
+      "email": "omsu.prav@example.invalid",
+      "territoryId": "prav"
+    },
+    {
+      "id": "uk-slav",
+      "type": "УК",
+      "name": "УК «Демо-Славск»",
+      "email": "uk.slav@example.invalid",
+      "territoryId": "slav"
+    },
+    {
+      "id": "oms-slav",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Славский муниципальный округ",
+      "email": "omsu.slav@example.invalid",
+      "territoryId": "slav"
+    },
+    {
+      "id": "uk-chern",
+      "type": "УК",
+      "name": "УК «Демо-Черняховск»",
+      "email": "uk.chern@example.invalid",
+      "territoryId": "chern"
+    },
+    {
+      "id": "oms-chern",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Черняховский муниципальный округ",
+      "email": "omsu.chern@example.invalid",
+      "territoryId": "chern"
+    },
+    {
+      "id": "uk-balt",
+      "type": "УК",
+      "name": "УК «Демо-Балтийск»",
+      "email": "uk.balt@example.invalid",
+      "territoryId": "balt"
+    },
+    {
+      "id": "oms-balt",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Балтийский городской округ",
+      "email": "omsu.balt@example.invalid",
+      "territoryId": "balt"
+    },
+    {
+      "id": "uk-gusev",
+      "type": "УК",
+      "name": "УК «Демо-Гусев»",
+      "email": "uk.gusev@example.invalid",
+      "territoryId": "gusev"
+    },
+    {
+      "id": "oms-gusev",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Гусевский городской округ",
+      "email": "omsu.gusev@example.invalid",
+      "territoryId": "gusev"
+    },
+    {
+      "id": "uk-lad",
+      "type": "УК",
+      "name": "УК «Демо-Ладушкин»",
+      "email": "uk.lad@example.invalid",
+      "territoryId": "lad"
+    },
+    {
+      "id": "oms-lad",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Ладушкинский городской округ",
+      "email": "omsu.lad@example.invalid",
+      "territoryId": "lad"
+    },
+    {
+      "id": "uk-mam",
+      "type": "УК",
+      "name": "УК «Демо-Мамоново»",
+      "email": "uk.mam@example.invalid",
+      "territoryId": "mam"
+    },
+    {
+      "id": "oms-mam",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Мамоновский городской округ",
+      "email": "omsu.mam@example.invalid",
+      "territoryId": "mam"
+    },
+    {
+      "id": "uk-pion",
+      "type": "УК",
+      "name": "УК «Демо-Пионерский»",
+      "email": "uk.pion@example.invalid",
+      "territoryId": "pion"
+    },
+    {
+      "id": "oms-pion",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Пионерский городской округ",
+      "email": "omsu.pion@example.invalid",
+      "territoryId": "pion"
+    },
+    {
+      "id": "uk-svet",
+      "type": "УК",
+      "name": "УК «Демо-Светлый»",
+      "email": "uk.svet@example.invalid",
+      "territoryId": "svet"
+    },
+    {
+      "id": "oms-svet",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Светловский городской округ",
+      "email": "omsu.svet@example.invalid",
+      "territoryId": "svet"
+    },
+    {
+      "id": "uk-sog",
+      "type": "УК",
+      "name": "УК «Демо-Советск»",
+      "email": "uk.sog@example.invalid",
+      "territoryId": "sog"
+    },
+    {
+      "id": "oms-sog",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Советский городской округ",
+      "email": "omsu.sog@example.invalid",
+      "territoryId": "sog"
+    },
+    {
+      "id": "uk-svetg",
+      "type": "УК",
+      "name": "УК «Демо-Светлогорск»",
+      "email": "uk.svetg@example.invalid",
+      "territoryId": "svetg"
+    },
+    {
+      "id": "oms-svetg",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Светлогорский городской округ",
+      "email": "omsu.svetg@example.invalid",
+      "territoryId": "svetg"
+    },
+    {
+      "id": "uk-yant",
+      "type": "УК",
+      "name": "УК «Демо-Янтарный»",
+      "email": "uk.yant@example.invalid",
+      "territoryId": "yant"
+    },
+    {
+      "id": "oms-yant",
+      "type": "ОМСУ",
+      "name": "ОМСУ · Янтарный городской округ",
+      "email": "omsu.yant@example.invalid",
+      "territoryId": "yant"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b1",
+      "territoryId": "len",
+      "address": "ул. Демо-Северная, 12",
+      "zone": "north-1",
+      "ukId": "uk-len",
+      "omsuId": "oms-len"
+    },
+    {
+      "id": "b2",
+      "territoryId": "len",
+      "address": "ул. Демо-Северная, 18",
+      "zone": "north-1",
+      "ukId": "uk-len",
+      "omsuId": "oms-len"
+    },
+    {
+      "id": "b3",
+      "territoryId": "len",
+      "address": "ул. Демо-Янтарная, 7",
+      "zone": "north-2",
+      "ukId": "uk-len",
+      "omsuId": "oms-len"
+    },
+    {
+      "id": "b4",
+      "territoryId": "cen",
+      "address": "ул. Демо-Парковая, 21",
+      "zone": "west-1",
+      "ukId": "uk-cen",
+      "omsuId": "oms-cen"
+    },
+    {
+      "id": "b5",
+      "territoryId": "mos",
+      "address": "ул. Демо-Южная, 5",
+      "zone": "south-1",
+      "ukId": "uk-mos",
+      "omsuId": "oms-mos"
+    },
+    {
+      "id": "b6",
+      "territoryId": "zel",
+      "address": "ул. Демо-Морская, 3",
+      "zone": "coast-1",
+      "ukId": "uk-zel",
+      "omsuId": "oms-zel"
+    },
+    {
+      "id": "b7",
+      "territoryId": "svetg",
+      "address": "ул. Демо-Курортная, 8",
+      "zone": "coast-2",
+      "ukId": "uk-svetg",
+      "omsuId": "oms-svetg"
+    },
+    {
+      "id": "b8",
+      "territoryId": "nem",
+      "address": "ул. Демо-Речная, 10",
+      "zone": "east-1",
+      "ukId": "uk-nem",
+      "omsuId": "oms-nem"
+    },
+    {
+      "id": "b9",
+      "territoryId": "gur",
+      "address": "ул. Демо-Садовая, 6",
+      "zone": "north-3",
+      "ukId": "uk-gur",
+      "omsuId": "oms-gur"
+    },
+    {
+      "id": "b10",
+      "territoryId": "balt",
+      "address": "ул. Демо-Портовая, 2",
+      "zone": "west-2",
+      "ukId": "uk-balt",
+      "omsuId": "oms-balt"
+    },
+    {
+      "id": "b11",
+      "territoryId": "gusev",
+      "address": "ул. Демо-Школьная, 9",
+      "zone": "east-2",
+      "ukId": "uk-gusev",
+      "omsuId": "oms-gusev"
+    },
+    {
+      "id": "b12",
+      "territoryId": "len",
+      "address": "ул. Демо-Северная, 24",
+      "zone": "north-1",
+      "ukId": "uk-len",
+      "omsuId": "oms-len"
+    }
+  ],
+  "citizens": [
+    {
+      "id": "c1",
+      "name": "Тестовый заявитель 01",
+      "email": "citizen1@example.invalid",
+      "phone": "+7 000 000-01-00",
+      "apartment": "11"
+    },
+    {
+      "id": "c2",
+      "name": "Тестовый заявитель 02",
+      "email": "citizen2@example.invalid",
+      "phone": "+7 000 000-02-00",
+      "apartment": "12"
+    },
+    {
+      "id": "c3",
+      "name": "Тестовый заявитель 03",
+      "email": "citizen3@example.invalid",
+      "phone": "+7 000 000-03-00",
+      "apartment": "13"
+    },
+    {
+      "id": "c4",
+      "name": "Тестовый заявитель 04",
+      "email": "citizen4@example.invalid",
+      "phone": "+7 000 000-04-00",
+      "apartment": "14"
+    },
+    {
+      "id": "c5",
+      "name": "Тестовый заявитель 05",
+      "email": "citizen5@example.invalid",
+      "phone": "+7 000 000-05-00",
+      "apartment": "15"
+    },
+    {
+      "id": "c6",
+      "name": "Тестовый заявитель 06",
+      "email": "citizen6@example.invalid",
+      "phone": "+7 000 000-06-00",
+      "apartment": "16"
+    },
+    {
+      "id": "c7",
+      "name": "Тестовый заявитель 07",
+      "email": "citizen7@example.invalid",
+      "phone": "+7 000 000-07-00",
+      "apartment": "17"
+    },
+    {
+      "id": "c8",
+      "name": "Тестовый заявитель 08",
+      "email": "citizen8@example.invalid",
+      "phone": "+7 000 000-08-00",
+      "apartment": "18"
+    },
+    {
+      "id": "c9",
+      "name": "Тестовый заявитель 09",
+      "email": "citizen9@example.invalid",
+      "phone": "+7 000 000-09-00",
+      "apartment": "19"
+    },
+    {
+      "id": "c10",
+      "name": "Тестовый заявитель 10",
+      "email": "citizen10@example.invalid",
+      "phone": "+7 000 000-10-00",
+      "apartment": "20"
+    },
+    {
+      "id": "c11",
+      "name": "Тестовый заявитель 11",
+      "email": "citizen11@example.invalid",
+      "phone": "+7 000 000-11-00",
+      "apartment": "21"
+    },
+    {
+      "id": "c12",
+      "name": "Тестовый заявитель 12",
+      "email": "citizen12@example.invalid",
+      "phone": "+7 000 000-12-00",
+      "apartment": "22"
+    },
+    {
+      "id": "c13",
+      "name": "Тестовый заявитель 13",
+      "email": "citizen13@example.invalid",
+      "phone": "+7 000 000-13-00",
+      "apartment": "23"
+    },
+    {
+      "id": "c14",
+      "name": "Тестовый заявитель 14",
+      "email": "citizen14@example.invalid",
+      "phone": "+7 000 000-14-00",
+      "apartment": "24"
+    },
+    {
+      "id": "c15",
+      "name": "Тестовый заявитель 15",
+      "email": "citizen15@example.invalid",
+      "phone": "+7 000 000-15-00",
+      "apartment": "25"
+    },
+    {
+      "id": "c16",
+      "name": "Тестовый заявитель 16",
+      "email": "citizen16@example.invalid",
+      "phone": "+7 000 000-16-00",
+      "apartment": "26"
+    },
+    {
+      "id": "c17",
+      "name": "Тестовый заявитель 17",
+      "email": "citizen17@example.invalid",
+      "phone": "+7 000 000-17-00",
+      "apartment": "27"
+    },
+    {
+      "id": "c18",
+      "name": "Тестовый заявитель 18",
+      "email": "citizen18@example.invalid",
+      "phone": "+7 000 000-18-00",
+      "apartment": "28"
+    },
+    {
+      "id": "c19",
+      "name": "Тестовый заявитель 19",
+      "email": "citizen19@example.invalid",
+      "phone": "+7 000 000-19-00",
+      "apartment": "29"
+    },
+    {
+      "id": "c20",
+      "name": "Тестовый заявитель 20",
+      "email": "citizen20@example.invalid",
+      "phone": "+7 000 000-20-00",
+      "apartment": "30"
+    }
+  ],
+  "appeals": [
+    {
+      "id": "ЖКХ-1001",
+      "buildingId": "b1",
+      "citizenId": "c1",
+      "category": "Отопление",
+      "description": "Батареи холодные, температура в помещениях снизилась.",
+      "publicDescription": "Батареи холодные, температура в помещениях снизилась.",
+      "source": "Госуслуги",
+      "createdAt": "2026-12-04",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-04T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1002",
+      "buildingId": "b1",
+      "citizenId": "c2",
+      "category": "Отопление",
+      "description": "Отопление отсутствует второй день.",
+      "publicDescription": "Отопление отсутствует второй день.",
+      "source": "Горячая линия",
+      "createdAt": "2026-11-26",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-26T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1003",
+      "buildingId": "b1",
+      "citizenId": "c3",
+      "category": "Отопление",
+      "description": "Слабый нагрев радиаторов в нескольких подъездах.",
+      "publicDescription": "Слабый нагрев радиаторов в нескольких подъездах.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-11-29",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-01",
+      "knmDue": "2026-12-31",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-29",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-12-01",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-29",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-12-01",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-29T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-11-29T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-29T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-01T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1004",
+      "buildingId": "b2",
+      "citizenId": "c4",
+      "category": "Водоснабжение",
+      "description": "Слабый напор холодной воды в доме.",
+      "publicDescription": "Слабый напор холодной воды в доме.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-03",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1005",
+      "buildingId": "b3",
+      "citizenId": "c5",
+      "category": "Кровля",
+      "description": "Протечка кровли после дождя.",
+      "publicDescription": "Протечка кровли после дождя.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-30",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-02",
+      "knmDue": "2027-01-01",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1006",
+      "buildingId": "b4",
+      "citizenId": "c6",
+      "category": "Уборка",
+      "description": "Не проводится уборка лестничных площадок.",
+      "publicDescription": "Не проводится уборка лестничных площадок.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-04",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-cen",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-cen",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-04T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1007",
+      "buildingId": "b5",
+      "citizenId": "c7",
+      "category": "Лифт",
+      "description": "Лифт регулярно останавливается между этажами.",
+      "publicDescription": "Лифт регулярно останавливается между этажами.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-05",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-05T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1008",
+      "buildingId": "b6",
+      "citizenId": "c8",
+      "category": "Водоснабжение",
+      "description": "Нет горячей воды в течение двух дней.",
+      "publicDescription": "Нет горячей воды в течение двух дней.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-11-30",
+      "stage": "ready",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-zel",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "resolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Проблема устранена."
+        },
+        "omsu": {
+          "orgId": "oms-zel",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "resolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Проблема устранена."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": "reported_resolved",
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1009",
+      "buildingId": "b7",
+      "citizenId": "c9",
+      "category": "Кровля",
+      "description": "В подъезде появились следы протечки.",
+      "publicDescription": "В подъезде появились следы протечки.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-27",
+      "stage": "scheduled",
+      "inspectorId": "i-svetg",
+      "assignedAt": "2026-11-29",
+      "knmDue": "2026-12-29",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-svetg",
+          "sentAt": "2026-11-27",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-29",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-svetg",
+          "sentAt": "2026-11-27",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-29",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-27T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-27T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-27T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-29T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1010",
+      "buildingId": "b8",
+      "citizenId": "c10",
+      "category": "Отопление",
+      "description": "Неравномерное отопление по стоякам.",
+      "publicDescription": "Неравномерное отопление по стоякам.",
+      "source": "Горячая линия",
+      "createdAt": "2026-11-20",
+      "stage": "prescribed",
+      "inspectorId": "i-nem",
+      "assignedAt": "2026-11-22",
+      "knmDue": "2026-12-22",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-nem",
+          "sentAt": "2026-11-20",
+          "dueAt": "2026-11-25",
+          "response": "unresolved",
+          "replyAt": "2026-11-22",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-nem",
+          "sentAt": "2026-11-20",
+          "dueAt": "2026-11-25",
+          "response": "unresolved",
+          "replyAt": "2026-11-22",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-20T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-11-20T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-20T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-22T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1011",
+      "buildingId": "b9",
+      "citizenId": "c11",
+      "category": "Содержание дома",
+      "description": "Повреждено ограждение входной группы.",
+      "publicDescription": "Повреждено ограждение входной группы.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-11-19",
+      "stage": "closed",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-gur",
+          "sentAt": "2026-11-19",
+          "dueAt": "2026-11-24",
+          "response": "resolved",
+          "replyAt": "2026-11-21",
+          "replyText": "Проблема устранена."
+        },
+        "omsu": {
+          "orgId": "oms-gur",
+          "sentAt": "2026-11-19",
+          "dueAt": "2026-11-24",
+          "response": "resolved",
+          "replyAt": "2026-11-21",
+          "replyText": "Проблема устранена."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-19T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-11-19T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-19T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": "reported_resolved",
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1012",
+      "buildingId": "b10",
+      "citizenId": "c12",
+      "category": "Уборка",
+      "description": "Переполнены контейнеры во дворе.",
+      "publicDescription": "Переполнены контейнеры во дворе.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-03",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-balt",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-balt",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1013",
+      "buildingId": "b11",
+      "citizenId": "c13",
+      "category": "Водоснабжение",
+      "description": "Протекает общий стояк в подвале.",
+      "publicDescription": "Протекает общий стояк в подвале.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-10",
+      "stage": "escalated",
+      "inspectorId": "i-gusev",
+      "assignedAt": "2026-11-12",
+      "knmDue": "2026-12-12",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-gusev",
+          "sentAt": "2026-11-10",
+          "dueAt": "2026-11-13",
+          "response": "unresolved",
+          "replyAt": "2026-11-12",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-gusev",
+          "sentAt": "2026-11-10",
+          "dueAt": "2026-11-13",
+          "response": "unresolved",
+          "replyAt": "2026-11-12",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-10T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-10T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-10T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-12T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": "not_eliminated",
+      "notes": "При повторной проверке нарушение сохраняется. Материалы зафиксированы для дальнейшего разбирательства."
+    },
+    {
+      "id": "ЖКХ-1014",
+      "buildingId": "b12",
+      "citizenId": "c14",
+      "category": "Лифт",
+      "description": "Лифт не работает несколько дней.",
+      "publicDescription": "Лифт не работает несколько дней.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-03T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1015",
+      "buildingId": "b2",
+      "citizenId": "c15",
+      "category": "Водоснабжение",
+      "description": "Напор воды снова снизился.",
+      "publicDescription": "Напор воды снова снизился.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-03T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1016",
+      "buildingId": "b1",
+      "citizenId": "c16",
+      "category": "Отопление",
+      "description": "Холодные радиаторы в третьем подъезде.",
+      "publicDescription": "Холодные радиаторы в третьем подъезде.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-05",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-05T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1017",
+      "buildingId": "b5",
+      "citizenId": "c17",
+      "category": "Лифт",
+      "description": "Двери лифта периодически не закрываются.",
+      "publicDescription": "Двери лифта периодически не закрываются.",
+      "source": "Госуслуги",
+      "createdAt": "2026-12-04",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-04T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1018",
+      "buildingId": "b4",
+      "citizenId": "c18",
+      "category": "Кровля",
+      "description": "Следы сырости на потолке верхнего этажа.",
+      "publicDescription": "Следы сырости на потолке верхнего этажа.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-04",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-cen",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-cen",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-04T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1019",
+      "buildingId": "b12",
+      "citizenId": "c19",
+      "category": "Содержание дома",
+      "description": "Неисправно освещение подъезда.",
+      "publicDescription": "Неисправно освещение подъезда.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-02",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-04",
+      "knmDue": "2027-01-03",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-02",
+          "dueAt": "2026-12-07",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-02",
+          "dueAt": "2026-12-07",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-02T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-02T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-02T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    },
+    {
+      "id": "ЖКХ-1020",
+      "buildingId": "b3",
+      "citizenId": "c20",
+      "category": "Кровля",
+      "description": "После дождя намокает стена подъезда.",
+      "publicDescription": "После дождя намокает стена подъезда.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-03",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-05",
+      "knmDue": "2027-01-04",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-03",
+          "dueAt": "2026-12-08",
+          "response": "unresolved",
+          "replyAt": "2026-12-05",
+          "replyText": "Требуется проверка."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-03",
+          "dueAt": "2026-12-08",
+          "response": "unresolved",
+          "replyAt": "2026-12-05",
+          "replyText": "Требуется проверка."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-12-03T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-03T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-05T11:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": ""
+    }
+  ],
+  "letters": [
+    {
+      "id": "l-2-uk",
+      "appealId": "ЖКХ-1002",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1002",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 12. Отопление отсутствует второй день. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-2-omsu",
+      "appealId": "ЖКХ-1002",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1002",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 12. Отопление отсутствует второй день. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-3-uk",
+      "appealId": "ЖКХ-1003",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1003",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 12. Слабый нагрев радиаторов в нескольких подъездах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-29T10:00:00"
+    },
+    {
+      "id": "l-3-omsu",
+      "appealId": "ЖКХ-1003",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1003",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 12. Слабый нагрев радиаторов в нескольких подъездах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-29T10:00:00"
+    },
+    {
+      "id": "l-5-uk",
+      "appealId": "ЖКХ-1005",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1005",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Янтарная, 7. Протечка кровли после дождя. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-5-omsu",
+      "appealId": "ЖКХ-1005",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1005",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Янтарная, 7. Протечка кровли после дождя. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-6-uk",
+      "appealId": "ЖКХ-1006",
+      "to": "uk.cen@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1006",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Парковая, 21. Не проводится уборка лестничных площадок. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00"
+    },
+    {
+      "id": "l-6-omsu",
+      "appealId": "ЖКХ-1006",
+      "to": "omsu.cen@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1006",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Парковая, 21. Не проводится уборка лестничных площадок. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00"
+    },
+    {
+      "id": "l-8-uk",
+      "appealId": "ЖКХ-1008",
+      "to": "uk.zel@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1008",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Морская, 3. Нет горячей воды в течение двух дней. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-8-omsu",
+      "appealId": "ЖКХ-1008",
+      "to": "omsu.zel@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1008",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Морская, 3. Нет горячей воды в течение двух дней. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00"
+    },
+    {
+      "id": "l-9-uk",
+      "appealId": "ЖКХ-1009",
+      "to": "uk.svetg@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1009",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Курортная, 8. В подъезде появились следы протечки. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-27T10:00:00"
+    },
+    {
+      "id": "l-9-omsu",
+      "appealId": "ЖКХ-1009",
+      "to": "omsu.svetg@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1009",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Курортная, 8. В подъезде появились следы протечки. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-27T10:00:00"
+    },
+    {
+      "id": "l-10-uk",
+      "appealId": "ЖКХ-1010",
+      "to": "uk.nem@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1010",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Речная, 10. Неравномерное отопление по стоякам. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-20T10:00:00"
+    },
+    {
+      "id": "l-10-omsu",
+      "appealId": "ЖКХ-1010",
+      "to": "omsu.nem@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1010",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Речная, 10. Неравномерное отопление по стоякам. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-20T10:00:00"
+    },
+    {
+      "id": "l-11-uk",
+      "appealId": "ЖКХ-1011",
+      "to": "uk.gur@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1011",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Садовая, 6. Повреждено ограждение входной группы. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-19T10:00:00"
+    },
+    {
+      "id": "l-11-omsu",
+      "appealId": "ЖКХ-1011",
+      "to": "omsu.gur@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1011",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Садовая, 6. Повреждено ограждение входной группы. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-19T10:00:00"
+    },
+    {
+      "id": "l-12-uk",
+      "appealId": "ЖКХ-1012",
+      "to": "uk.balt@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1012",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Портовая, 2. Переполнены контейнеры во дворе. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00"
+    },
+    {
+      "id": "l-12-omsu",
+      "appealId": "ЖКХ-1012",
+      "to": "omsu.balt@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1012",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Портовая, 2. Переполнены контейнеры во дворе. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00"
+    },
+    {
+      "id": "l-13-uk",
+      "appealId": "ЖКХ-1013",
+      "to": "uk.gusev@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1013",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Школьная, 9. Протекает общий стояк в подвале. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-10T10:00:00"
+    },
+    {
+      "id": "l-13-omsu",
+      "appealId": "ЖКХ-1013",
+      "to": "omsu.gusev@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1013",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Школьная, 9. Протекает общий стояк в подвале. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-10T10:00:00"
+    },
+    {
+      "id": "l-14-uk",
+      "appealId": "ЖКХ-1014",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1014",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 24. Лифт не работает несколько дней. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00"
+    },
+    {
+      "id": "l-14-omsu",
+      "appealId": "ЖКХ-1014",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1014",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 24. Лифт не работает несколько дней. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00"
+    },
+    {
+      "id": "l-15-uk",
+      "appealId": "ЖКХ-1015",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1015",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 18. Напор воды снова снизился. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00"
+    },
+    {
+      "id": "l-15-omsu",
+      "appealId": "ЖКХ-1015",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1015",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 18. Напор воды снова снизился. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00"
+    },
+    {
+      "id": "l-19-uk",
+      "appealId": "ЖКХ-1019",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1019",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 24. Неисправно освещение подъезда. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-02T10:00:00"
+    },
+    {
+      "id": "l-19-omsu",
+      "appealId": "ЖКХ-1019",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1019",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Северная, 24. Неисправно освещение подъезда. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-02T10:00:00"
+    },
+    {
+      "id": "l-20-uk",
+      "appealId": "ЖКХ-1020",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1020",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Янтарная, 7. После дождя намокает стена подъезда. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-03T10:00:00"
+    },
+    {
+      "id": "l-20-omsu",
+      "appealId": "ЖКХ-1020",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1020",
+      "body": "Просим проверить состояние общего имущества: ул. Демо-Янтарная, 7. После дождя намокает стена подъезда. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-03T10:00:00"
+    }
+  ],
+  "visits": [
+    {
+      "id": "v-9",
+      "appealId": "ЖКХ-1009",
+      "inspectorId": "i-svetg",
+      "date": "2026-12-08",
+      "time": "09:00",
+      "duration": 90,
+      "kind": "initial",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "id": "v-10",
+      "appealId": "ЖКХ-1010",
+      "inspectorId": "i-nem",
+      "date": "2026-11-25",
+      "time": "09:00",
+      "duration": 90,
+      "kind": "initial",
+      "status": "done",
+      "result": "violation"
+    },
+    {
+      "id": "v-13",
+      "appealId": "ЖКХ-1013",
+      "inspectorId": "i-gusev",
+      "date": "2026-11-15",
+      "time": "09:00",
+      "duration": 90,
+      "kind": "initial",
+      "status": "done",
+      "result": "violation"
+    },
+    {
+      "id": "vr-13",
+      "appealId": "ЖКХ-1013",
+      "inspectorId": "i-gusev",
+      "date": "2026-11-30",
+      "time": "12:00",
+      "duration": 90,
+      "kind": "repeat",
+      "status": "done",
+      "result": "not_eliminated"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "p-10",
+      "appealId": "ЖКХ-1010",
+      "issuedAt": "2026-11-25",
+      "dueAt": "2026-12-09",
+      "text": "Устранить выявленное нарушение и предоставить подтверждение.",
+      "attachments": [],
+      "status": "issued"
+    },
+    {
+      "id": "p-13",
+      "appealId": "ЖКХ-1013",
+      "issuedAt": "2026-11-15",
+      "dueAt": "2026-11-29",
+      "text": "Устранить выявленное нарушение и предоставить подтверждение.",
+      "attachments": [],
+      "status": "not_eliminated"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n-1",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1002",
+      "text": "Срок ответа УК и ОМСУ истёк. Требуется решение администратора.",
+      "at": "2026-12-05T09:00:00",
+      "read": false
+    },
+    {
+      "id": "n-2",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1008",
+      "text": "Получены ответы об устранении. Подготовьте письмо заявителю.",
+      "at": "2026-12-05T09:10:00",
+      "read": false
+    },
+    {
+      "id": "n-3",
+      "recipient": "i-len",
+      "appealId": "ЖКХ-1003",
+      "text": "Назначено новое обращение на проверку.",
+      "at": "2026-12-04T10:00:00",
+      "read": false
+    }
+  ]
+}
