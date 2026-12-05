@@ -17,6 +17,11 @@ if source.count(marker) != 1:
 seed = seed_state(datetime.date(2026, 12, 5))
 payload = json.dumps(seed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 output = source.replace(marker, '<script type="application/json" id="kc-demo-seed">' + payload + "</script>")
+for name in ['pico/pico.js', 'pico/facefinder.js', 'ocrad/ocrad.js']:
+    tag = f'<script src="vendor/{name}"></script>'
+    assert output.count(tag) == 1
+    code = (ROOT / 'src/vendor' / name).read_text()
+    output = output.replace(tag, '<script>' + code + '</script>')
 target = ROOT / "local/index.html"
 target.parent.mkdir(exist_ok=True)
 target.write_text(output, encoding="utf-8")
