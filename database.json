@@ -5,7 +5,8 @@
     "seedDate": "2026-12-05",
     "dataType": "synthetic",
     "territorySource": "https://39.rosstat.gov.ru/list_of_municipalities",
-    "citySource": "https://www.klgd.ru/docs/norms/texts/re140_09.php"
+    "citySource": "https://www.klgd.ru/docs/norms/texts/re140_09.php",
+    "routing": "Synthetic relative coordinates in kilometres; not real geolocation or road distances."
   },
   "territories": [
     {
@@ -826,7 +827,11 @@
       "address": "ул. Демо-Северная, 12",
       "zone": "north-1",
       "ukId": "uk-len",
-      "omsuId": "oms-len"
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 0,
+        "yKm": 0
+      }
     },
     {
       "id": "b2",
@@ -834,7 +839,11 @@
       "address": "ул. Демо-Северная, 18",
       "zone": "north-1",
       "ukId": "uk-len",
-      "omsuId": "oms-len"
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 0.25,
+        "yKm": 0.1
+      }
     },
     {
       "id": "b3",
@@ -842,7 +851,11 @@
       "address": "ул. Демо-Янтарная, 7",
       "zone": "north-2",
       "ukId": "uk-len",
-      "omsuId": "oms-len"
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 7,
+        "yKm": 3
+      }
     },
     {
       "id": "b4",
@@ -850,7 +863,11 @@
       "address": "ул. Демо-Парковая, 21",
       "zone": "west-1",
       "ukId": "uk-cen",
-      "omsuId": "oms-cen"
+      "omsuId": "oms-cen",
+      "demoPosition": {
+        "xKm": -5,
+        "yKm": -1
+      }
     },
     {
       "id": "b5",
@@ -858,7 +875,11 @@
       "address": "ул. Демо-Южная, 5",
       "zone": "south-1",
       "ukId": "uk-mos",
-      "omsuId": "oms-mos"
+      "omsuId": "oms-mos",
+      "demoPosition": {
+        "xKm": 0,
+        "yKm": -6
+      }
     },
     {
       "id": "b6",
@@ -866,7 +887,11 @@
       "address": "ул. Демо-Морская, 3",
       "zone": "coast-1",
       "ukId": "uk-zel",
-      "omsuId": "oms-zel"
+      "omsuId": "oms-zel",
+      "demoPosition": {
+        "xKm": -13,
+        "yKm": 28
+      }
     },
     {
       "id": "b7",
@@ -874,7 +899,11 @@
       "address": "ул. Демо-Курортная, 8",
       "zone": "coast-2",
       "ukId": "uk-svetg",
-      "omsuId": "oms-svetg"
+      "omsuId": "oms-svetg",
+      "demoPosition": {
+        "xKm": -35,
+        "yKm": 27
+      }
     },
     {
       "id": "b8",
@@ -882,7 +911,11 @@
       "address": "ул. Демо-Речная, 10",
       "zone": "east-1",
       "ukId": "uk-nem",
-      "omsuId": "oms-nem"
+      "omsuId": "oms-nem",
+      "demoPosition": {
+        "xKm": 90,
+        "yKm": 40
+      }
     },
     {
       "id": "b9",
@@ -890,7 +923,11 @@
       "address": "ул. Демо-Садовая, 6",
       "zone": "north-3",
       "ukId": "uk-gur",
-      "omsuId": "oms-gur"
+      "omsuId": "oms-gur",
+      "demoPosition": {
+        "xKm": 9,
+        "yKm": 8
+      }
     },
     {
       "id": "b10",
@@ -898,7 +935,11 @@
       "address": "ул. Демо-Портовая, 2",
       "zone": "west-2",
       "ukId": "uk-balt",
-      "omsuId": "oms-balt"
+      "omsuId": "oms-balt",
+      "demoPosition": {
+        "xKm": -45,
+        "yKm": -20
+      }
     },
     {
       "id": "b11",
@@ -906,7 +947,11 @@
       "address": "ул. Демо-Школьная, 9",
       "zone": "east-2",
       "ukId": "uk-gusev",
-      "omsuId": "oms-gusev"
+      "omsuId": "oms-gusev",
+      "demoPosition": {
+        "xKm": 105,
+        "yKm": -12
+      }
     },
     {
       "id": "b12",
@@ -914,7 +959,11 @@
       "address": "ул. Демо-Северная, 24",
       "zone": "north-1",
       "ukId": "uk-len",
-      "omsuId": "oms-len"
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 0.55,
+        "yKm": 0.15
+      }
     }
   ],
   "citizens": [
