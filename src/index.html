@@ -471,7 +471,7 @@ function streetStatsTable() {
     <tbody>${rows.map(row => `<tr><td>${esc(row.name)}</td><td>${row.houses.size}</td><td>${row.total}</td><td>${row.open}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function notificationList(ns,compact=false){if(!ns.length)return empty('Нет уведомлений','Новые события появятся здесь.');return `<div class="panel-body">${ns.map(n=>`<div class="list-row ${!n.read?'notification-new':''}"><span class="list-icon ${n.text.includes('истёк')?'red':''}">${ico(n.text.includes('истёк')?'alert':'bell')}</span><div class="list-content"><strong>${esc(n.text)}</strong><p>${esc(n.appealId)} · ${stamp(n.at)}</p>${role==='admin'||appeal(n.appealId)?.inspectorId===inspectorId?btn('Открыть обращение','notice-open',{id:n.id},'small link','arrow'):'<span class="muted small-text">Передано другому инспектору</span>'}</div>${!compact&&!n.read?btn('Прочитано','read',{id:n.id},'small'):''}</div>`).join('')}</div>`}
-function renderDashboard(){if(role==='inspector')return renderInspectorDashboard();let as=db.appeals,over=as.filter(a=>status(a)==='overdue'),needs=as.filter(a=>['new','overdue','needs_inspection','ready'].includes(status(a))).sort((a,b)=>['overdue','needs_inspection','ready','new'].indexOf(status(a))-['overdue','needs_inspection','ready','new'].indexOf(status(b))||a.createdAt.localeCompare(b.createdAt)),rs=flaggedHouses(),unread=db.notifications.filter(n=>n.recipient==='admin'&&!n.read);return head('Обзор обращений','Оперативная работа с обращениями жителей и контроль сроков',btn('Новое обращение','new',{},'primary','plus'))+`<div class="hero"><div class="hero-left"><div class="hero-icon">${ico('spark',true)}</div><div><div class="kicker">Раннее выявление проблем</div><h2>${rs.length?`${rs.length} ${rs.length%10===1&&rs.length%100!==11?'дом требует':rs.length%10>=2&&rs.length%10<=4&&!(rs.length%100>=12&&rs.length%100<=14)?'дома требуют':'домов требуют'} внимания`:'Системные сигналы не выявлены'}</h2><p>Повторные обращения и просрочки за последние 30 дней.</p></div></div>${btn('Проблемные дома','nav',{page:'houses'},'','arrow')}</div><div class="stats">${stat('Всего обращений',as.length,'В единой базе','inbox','','filter',{stage:'all'})}${stat('Новые',as.filter(a=>a.stage==='new').length,'Нужно подготовить запросы','file','blue','filter',{stage:'new'})}${stat('Просрочены',over.length,'3 рабочих дня истекли','clock','red','filter',{stage:'overdue'})}${stat('На контроле КНМ',as.filter(assigned).length,'Назначены инспекторам','clipboard','amber','filter',{stage:'inspection'})}</div><div class="columns">${panel('Требуют внимания',tableAppeals(needs.slice(0,6),true),'Приоритетная очередь',btn('Все обращения','nav',{page:'appeals'},'small link','arrow'))}${panel('Проблемные дома',houseStatsTable(rs.slice(0,4),true),'Обращения за 30 дней',btn('Смотреть','nav',{page:'houses'},'small link'))}</div><div class="columns">${panel('Последние уведомления',notificationList(unread.slice(0,4),true),'Контроль сроков и ответов',btn('Все','nav',{page:'notifications'},'small link'))}${panel('Порядок обработки',`<div class="panel-body"><div class="list-row"><div class="list-icon">${ico('mail')}</div><div class="list-content"><strong>Запрос в УК и ОМСУ</strong><p>Два отдельных обезличенных шаблона, срок ответа — 3 рабочих дня.</p></div></div><div class="list-row"><div class="list-icon">${ico('route')}</div><div class="list-content"><strong>КНМ и планирование</strong><p>Распределение инспекторов, календарь и повторные выезды.</p></div></div><div class="list-row"><div class="list-icon">${ico('shield')}</div><div class="list-content"><strong>Ответ жителю</strong><p>Редактируемое письмо и история действий. Внешняя отправка не выполняется.</p></div></div></div>`,'Этапы работы')}</div>`}
+function renderDashboard(){if(role==='inspector')return renderInspectorDashboard();let as=db.appeals,over=as.filter(a=>status(a)==='overdue'),needs=as.filter(a=>['new','overdue','needs_inspection','ready'].includes(status(a))).sort((a,b)=>['overdue','needs_inspection','ready','new'].indexOf(status(a))-['overdue','needs_inspection','ready','new'].indexOf(status(b))||a.createdAt.localeCompare(b.createdAt)),rs=flaggedHouses(),unread=db.notifications.filter(n=>n.recipient==='admin'&&!n.read);return head('Обзор обращений','Оперативная работа с обращениями жителей и контроль сроков',btn('Новое обращение','new',{},'primary','plus'))+caseReviewPanel()+`<div class="hero"><div class="hero-left"><div class="hero-icon">${ico('spark',true)}</div><div><div class="kicker">Раннее выявление проблем</div><h2>${rs.length?`${rs.length} ${rs.length%10===1&&rs.length%100!==11?'дом требует':rs.length%10>=2&&rs.length%10<=4&&!(rs.length%100>=12&&rs.length%100<=14)?'дома требуют':'домов требуют'} внимания`:'Системные сигналы не выявлены'}</h2><p>Повторные обращения и просрочки за последние 30 дней.</p></div></div>${btn('Проблемные дома','nav',{page:'houses'},'','arrow')}</div><div class="stats">${stat('Всего обращений',as.length,'В единой базе','inbox','','filter',{stage:'all'})}${stat('Новые',as.filter(a=>a.stage==='new').length,'Нужно подготовить запросы','file','blue','filter',{stage:'new'})}${stat('Просрочены',over.length,'3 рабочих дня истекли','clock','red','filter',{stage:'overdue'})}${stat('На контроле КНМ',as.filter(assigned).length,'Назначены инспекторам','clipboard','amber','filter',{stage:'inspection'})}</div><div class="columns">${panel('Требуют внимания',tableAppeals(needs.slice(0,6),true),'Приоритетная очередь',btn('Все обращения','nav',{page:'appeals'},'small link','arrow'))}${panel('Проблемные дома',houseStatsTable(rs.slice(0,4),true),'Обращения за 30 дней',btn('Смотреть','nav',{page:'houses'},'small link'))}</div><div class="columns">${panel('Последние уведомления',notificationList(unread.slice(0,4),true),'Контроль сроков и ответов',btn('Все','nav',{page:'notifications'},'small link'))}${panel('Порядок обработки',`<div class="panel-body"><div class="list-row"><div class="list-icon">${ico('mail')}</div><div class="list-content"><strong>Запрос в УК и ОМСУ</strong><p>Два отдельных обезличенных шаблона, срок ответа — 3 рабочих дня.</p></div></div><div class="list-row"><div class="list-icon">${ico('route')}</div><div class="list-content"><strong>КНМ и планирование</strong><p>Распределение инспекторов, календарь и повторные выезды.</p></div></div><div class="list-row"><div class="list-icon">${ico('shield')}</div><div class="list-content"><strong>Ответ жителю</strong><p>Редактируемое письмо и история действий. Внешняя отправка не выполняется.</p></div></div></div>`,'Этапы работы')}</div>`}
 function renderAppeals(){let filtered=db.appeals.filter(a=>(filters.stage==='all'||(filters.stage==='inspection'?assigned(a):status(a)===filters.stage))&&(filters.territory==='all'||building(a)?.territoryId===filters.territory)&&(filters.building==='all'||a.buildingId===filters.building)&&(!filters.q||[a.id,addr(a),a.category,a.source,citizen(a)?.name].join(' ').toLowerCase().includes(filters.q.toLowerCase()))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id));return head('Обращения граждан','Единая очередь из всех источников',btn('Новое обращение','new',{},'primary','plus'))+`<section class="panel"><div class="toolbar"><div class="search">${ico('search')}<input id="appeal-q" placeholder="Поиск по адресу, номеру, категории…" value="${esc(filters.q)}" aria-label="Поиск обращений"></div><select class="control" id="stage-filter" aria-label="Статус"><option value="all">Все статусы</option><option value="inspection" ${filters.stage==='inspection'?'selected':''}>На контроле КНМ</option>${Object.entries(statusMap).map(([k,v])=>`<option value="${k}" ${filters.stage===k?'selected':''}>${v[0]}</option>`).join('')}</select><select id="territory-filter" class="control" aria-label="Территория"><option value="all">Все территории</option>${db.territories.map(t=>`<option value="${esc(t.id)}" ${filters.territory===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>${btn('Сбросить','clear-filters',{},'small')}${filters.building!=='all'?`<span class="chip">Дом: ${esc(by(db.buildings,filters.building)?.address)}</span>`:''}</div>${tableAppeals(filtered)}<div class="table-foot">Показано ${filtered.length} из ${db.appeals.length}</div></section>`}
 function renderHouses() {
   return head("Проблемные дома", "Обращения за последние 30 дней") +
@@ -484,39 +484,96 @@ function fileRows(files=[]){if(!files.length)return '<p class="muted small-text"
 function caseOwner(a){return appeal(a.commonCaseId)||a}
 function caseMembers(owner){return db.appeals.filter(a=>a.id===owner.id||a.commonCaseId===owner.id)}
 
-function problemSignature(a){
+const faultPatterns=[
+  ['Нет отопления',/отоплен|батаре|радиатор/,/холодн|не гре|не топят|нет отоплен|отопление отсутств|отключ/],
+  ['Слабый напор воды',/вод|кран|напор/,/слаб.*(напор|стру)|напор.*(слаб|сниз|упал)|еле теч|тонк.*стру/],
+  ['Нет воды',/вод|кран/,/нет |отсутств|отключ|перестала идти|не идет|сухо/],
+  ['Протечка кровли',/крыш|кровл|верхн.*этаж|чердак/,/теч|протек|капает|залива|мок|сырост/],
+  ['Остановка лифта',/лифт|кабин/,/застр|застре|останавл|не едет|не работает|стоит|сломал/],
+  ['Двери лифта',/лифт|кабин/,/двер.*(заклин|не закрыв|не открыв|заеда)/],
+  ['Мусор не вывезен',/мусор|контейнер|бак[иа]/,/переполн|не вывоз|не забира|завален/],
+  ['Нет уборки',/подъезд|лестниц|площадк|полы/,/гряз|не моют|не убира|не проводится уборка/],
+  ['Повреждено ограждение',/перил|огражден|поруч/,/слом|повреж|шата|отвал|оторва/],
+  ['Не работает освещение',/свет|ламп|освещ|фонар/,/нет |не гор|погас|темно|перегор|неисправ|не работает/],
+  ['Нет электричества',/электр|питани|обесточ|напряжен/,/нет |обесточ|пропал|отключ|отсутств/],
+  ['Засор канализации',/канализац|сток|слив/,/забит|засор|не уход|поднима|обратн|залива/],
+  ['Протечка трубы',/труб|стояк/,/протек|теч|капает|прорва/],
+  ['Повреждена дверь',/двер/,/слом|оторва|не закрыв|повреж/],
+  ['Шум вентиляции',/вентил|вытяжк/,/гуд|шум|грем/],
+  ['Шум насоса',/насос/,/гуд|шум|грем/],
+  ['Засор водостока',/водосток|желоб/,/забит|засор|переполн/],
+  ['Не работает домофон',/домофон|вызывн.*панел/,/сломан|не звонит|не работает|неисправ/],
+  ['Появились грызуны',/крысы|крысами|мыши|мышей|грызун/,/появил|бегают|видели|завели/],
+];
+function faultDescription(a){
   const text=(a.publicDescription||a.description||'').toLowerCase().replaceAll('ё','е')
     .replace(/[^а-яa-z0-9]+/g,' ').trim();
-  if(text.length<8) return '';
-  const heating=/холодн\S*\s+(?:батаре|радиатор)|(?:батаре|радиатор)\S*\s+холодн|нет отопления|отопление отсутствует|не греют батареи/.test(text);
-  // Only fold known paraphrases when the description contains no other location or fault.
-  if(heating && a.category==='Отопление' && !/\d|подъезд|этаж|квартир|стояк|теч|прорыв|шум|подвал/.test(text)) return 'отсутствие отопления';
-  // Ignore conversational filler; retain object, location, numbers and negation.
-  const ignored=new Set(['прошу','просим','пожалуйста','здравствуйте','обращаюсь','сообщаю','сообщаем','проверить']);
-  const words=text.split(' ').filter(word=>!ignored.has(word));
-  return words.length>=3 ? words.join(' ') : text;
+  const faults=faultPatterns.filter(([,object,symptom])=>object.test(text)&&symptom.test(text)).map(([label])=>label);
+  const qualifiers=text.match(/\d+|перв\S*|втор\S*|трет\S*|горяч\S*|холодн\S*\s+вод\S*|подвал\S*|чердак\S*|подъезд\S*|этаж\S*|квартир\S*|стояк\S*|устран\S*|почин\S*|снова|повторно/g)||[];
+  const words=text.split(' ').filter(w=>w.length>=4 && !/^(прошу|пожалуйста|здравств|обращ|провер|нашем|доме|сообщ)/.test(w)).map(w=>w.slice(0,5));
+  return {text,faults,qualifiers:qualifiers.sort().join(' '),words};
+}
+let caseSuggestions=[];
+function caseComparison(a,b,x,y){
+  const sameCategory=a.category===b.category;
+  const shared=x.faults.filter(f=>y.faults.includes(f));
+  const exact=x.text===y.text && x.words.length>=2;
+  const similar=x.words.some(w=>y.words.includes(w));
+  if(!exact&&!shared.length&&!(sameCategory&&(similar||!x.faults.length||!y.faults.length)))return null;
+  const clear=sameCategory && (exact || (shared.length===1 && x.faults.length===1 && y.faults.length===1 &&
+    x.qualifiers===y.qualifiers && !x.qualifiers.match(/устран|почин|снова|повторно/)));
+  const reason=['Один дом',shared.length?shared.join(', '):exact?'совпадает описание':'похожая тема',
+    !sameCategory?'категории различаются':x.qualifiers!==y.qualifiers?'различаются уточнения места, времени или вида услуги':
+    !clear?'по описаниям нельзя уверенно определить одну неисправность':'совпадают признаки неисправности'].join(' · ');
+  return {clear,reason};
+}
+function caseReviewPanel(){
+  if(!caseSuggestions.length)return '';
+  return panel('Возможные совпадения',caseSuggestions.map(({owner,member,reason,eligible})=>
+    '<div class="panel-body"><strong>'+esc(addr(owner))+'</strong><p>'+esc(reason)+'</p>'+
+    [owner,member].map(a=>'<p>'+btn(a.id,'open',{id:a.id},'small link')+' '+esc(a.publicDescription||a.description)+'</p>').join('')+
+    (eligible?btn('Объединить','case-accept',{id:member.id,owner:owner.id},'small primary'):'<p>У обоих дел уже есть самостоятельная работа.</p>')+
+    btn('Оставить отдельно','case-reject',{id:member.id,owner:owner.id},'small')+'</div>').join(''));
+}
+function decideCase(member,ownerId,accept){
+  const proposal=caseSuggestions.find(p=>p.member===member && p.owner.id===ownerId);
+  if(role!=='admin'||!proposal||(accept&&!proposal.eligible))return;
+  if(accept){
+    member.commonCaseId=ownerId;
+    hist(member,'Администратор подтвердил общее дело '+ownerId);
+  }else{
+    (member.separateCases??=[]).push(ownerId);
+  }
+  commit(accept?'Обращения объединены.':'Обращения оставлены отдельно.');
 }
 
 function linkCommonCases(){
   let changed=false;
-  const open=db.appeals.filter(a=>!a.commonCaseId && !['closed','ready','escalated'].includes(a.stage));
-  // Existing work becomes the anchor; never collapse independently assigned inspections.
-  const roots=new Map();
+  caseSuggestions=[];
+  const open=db.appeals.filter(a=>!a.commonCaseId&&!a.caseDetached&&!['closed','ready','escalated'].includes(a.stage));
+  const roots=new Map(), descriptions=new Map(open.map(a=>[a.id,faultDescription(a)]));
   for(const a of open.sort((x,y)=>Number(Boolean(y.inspectorId))-Number(Boolean(x.inspectorId)) ||
       x.createdAt.localeCompare(y.createdAt)||x.id.localeCompare(y.id))){
-    const signature=problemSignature(a);
-    if(!signature) continue;
-    const key=JSON.stringify([a.buildingId,a.category,signature]);
-    const candidates=roots.get(key)||[];
-    const owner=candidates.find(r=>r.createdAt<=addDays(a.createdAt,7) && a.createdAt<=addDays(r.createdAt,7));
-    if(owner && !a.caseDetached && !a.inspectorId && !db.visits.some(v=>v.appealId===a.id) &&
-       !db.appeals.some(x=>x.commonCaseId===a.id)){
-      a.commonCaseId=owner.id;
-      hist(a,'Включено в общее дело '+owner.id+' по адресу и описанию проблемы.');
+    const candidates=roots.get(a.buildingId)||[];
+    const eligible=!a.inspectorId&&!db.visits.some(v=>v.appealId===a.id)&&!db.appeals.some(x=>x.commonCaseId===a.id);
+    const matches=[];
+    for(const owner of candidates){
+      const members=caseMembers(owner);
+      if(members.some(m=>a.separateCases?.includes(m.id)||m.separateCases?.includes(a.id)))continue;
+      if(owner.createdAt>addDays(a.createdAt,7)||a.createdAt>addDays(owner.createdAt,7))continue;
+      const match=caseComparison(a,owner,descriptions.get(a.id),descriptions.get(owner.id));
+      if(match)matches.push({owner,member:a,eligible,...match});
+    }
+    const clearMatches=matches.filter(m=>m.clear);
+    if(clearMatches.length===1 && eligible){
+      a.commonCaseId=clearMatches[0].owner.id;
+      hist(a,'Автоматически включено в дело '+a.commonCaseId+'. '+clearMatches[0].reason);
       changed=true;
-    }else if(!a.caseDetached){
+    }else{
+      if(matches.length>1)for(const m of matches)m.reason+=' · подходят несколько дел';
+      caseSuggestions.push(...matches);
       candidates.push(a);
-      roots.set(key,candidates);
+      roots.set(a.buildingId,candidates);
     }
   }
   for(const a of db.appeals.filter(x=>x.commonCaseId)){
@@ -712,6 +769,6 @@ function refreshSearch(id,sel){let old=$('#'+id),pos=old.selectionStart;render()
 document.addEventListener('input',e=>{if(e.target.id==='appeal-q'){filters.q=e.target.value;refreshSearch('appeal-q')}if(e.target.id==='directory-q'){directoryQ=e.target.value;refreshSearch('directory-q')}});
 document.addEventListener('change',e=>{let el=e.target;switch(el.id){case 'section-select':go(el.value);break;case 'role-select':role=el.value;go(role==='public'?'directory':'dashboard');break;case 'inspector-select':inspectorId=el.value;go('dashboard');break;case 'stage-filter':filters.stage=el.value;render();break;case 'territory-filter':filters.territory=el.value;filters.building='all';render();break;case 'visit-filter':visitFilter=el.value;render();break}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activePicker)closePicker(true);else if(currentModal)closeModal()}});$('#modal-bg').addEventListener('click',e=>{if(e.target===$('#modal-bg'))closeModal()});
-document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(!el)return;let d=el.dataset,a=d.id?appeal(d.id):null;try{switch(d.action){case 'theme':toggleTheme();break;case 'nav':go(d.page);break;case 'help':$('#help-dialog').showModal();break;case 'open':openAppeal(d.id);break;case 'detach-case':if(role==='admin' && a?.commonCaseId){delete a.commonCaseId;a.caseDetached=true;if(a.stage==='ready'){a.stage='new';a.outcome=null}hist(a,'Отделено от общего дела администратором');commit('Обращение отделено.')}break;case 'back':go(detailReturn==='detail'?(role==='admin'?'appeals':'visits'):detailReturn);break;case 'filter':filters={q:'',stage:d.stage,territory:'all',building:'all'};go('appeals');break;case 'clear-filters':filters={q:'',stage:'all',territory:'all',building:'all'};render();break;case 'house':filters={q:'',stage:'all',territory:'all',building:d.id};go('appeals');break;case 'new':newAppeal();break;case 'close-modal':closeModal();break;case 'compose-both':composeBoth(a);break;case 'compose':compose(a,d.key);break;case 'compose-citizen':compose(a,'citizen');break;case 'compose-notice':compose(a,'notice',{visit:d.visit});break;case 'simulate-reply':simulateReply(a,d.key);break;case 'expire':expire(a);break;case 'assign':assignModal(caseOwner(a));break;case 'balance':balancePreview();break;case 'switch-inspector':role='inspector';inspectorId=d.id;go('dashboard');break;case 'schedule':scheduleModal(a,null,d.visit||null);break;case 'choose-schedule':chooseSchedule();break;case 'calendar-day':chooseSchedule(d.date);break;case 'smart':smartPlan();break;case 'month':calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+Number(d.delta),1);render();break;case 'today':calendarDate=parseDate(today());render();break;case 'visit-filter':visitFilter=d.filter;go('visits');break;case 'result':resultModal(visit(d.id));break;case 'notice-open':{let n=by(db.notifications,d.id);n.read=true;persist();render();openAppeal(n.appealId);break}case 'read':by(db.notifications,d.id).read=true;commit();break;case 'read-all':db.notifications.filter(n=>n.recipient===roleKey()).forEach(n=>n.read=true);commit('Уведомления отмечены прочитанными.');break;case 'letter-view':letterView(by(db.letters,d.id));break;case 'download-attachment':downloadAttachment(d.file);break;case 'export':download('database.json',JSON.stringify(db,null,2));toast('JSON подготовлен к скачиванию.');break;case 'retry-save':if(!conflict&&storageError&&!pending){storageError=false;syncError='';persist('Изменения сохранены.')}break;case 'reload-server':if(pending){toast('Дождитесь сохранения.',true);break}if(!storageError||confirm('Несохранённые изменения будут потеряны. Обновить данные?')){storageError=false;location.reload()}break;}}catch(err){console.error(err);toast(err.message||'Ошибка действия',true)}});
+document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(!el)return;let d=el.dataset,a=d.id?appeal(d.id):null;try{switch(d.action){case 'theme':toggleTheme();break;case 'nav':go(d.page);break;case 'help':$('#help-dialog').showModal();break;case 'open':openAppeal(d.id);break;case 'case-accept':case 'case-reject':decideCase(a,d.owner,d.action==='case-accept');break;case 'detach-case':if(role==='admin' && a?.commonCaseId){delete a.commonCaseId;a.caseDetached=true;if(a.stage==='ready'){a.stage='new';a.outcome=null}hist(a,'Отделено от общего дела администратором');commit('Обращение отделено.')}break;case 'back':go(detailReturn==='detail'?(role==='admin'?'appeals':'visits'):detailReturn);break;case 'filter':filters={q:'',stage:d.stage,territory:'all',building:'all'};go('appeals');break;case 'clear-filters':filters={q:'',stage:'all',territory:'all',building:'all'};render();break;case 'house':filters={q:'',stage:'all',territory:'all',building:d.id};go('appeals');break;case 'new':newAppeal();break;case 'close-modal':closeModal();break;case 'compose-both':composeBoth(a);break;case 'compose':compose(a,d.key);break;case 'compose-citizen':compose(a,'citizen');break;case 'compose-notice':compose(a,'notice',{visit:d.visit});break;case 'simulate-reply':simulateReply(a,d.key);break;case 'expire':expire(a);break;case 'assign':assignModal(caseOwner(a));break;case 'balance':balancePreview();break;case 'switch-inspector':role='inspector';inspectorId=d.id;go('dashboard');break;case 'schedule':scheduleModal(a,null,d.visit||null);break;case 'choose-schedule':chooseSchedule();break;case 'calendar-day':chooseSchedule(d.date);break;case 'smart':smartPlan();break;case 'month':calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+Number(d.delta),1);render();break;case 'today':calendarDate=parseDate(today());render();break;case 'visit-filter':visitFilter=d.filter;go('visits');break;case 'result':resultModal(visit(d.id));break;case 'notice-open':{let n=by(db.notifications,d.id);n.read=true;persist();render();openAppeal(n.appealId);break}case 'read':by(db.notifications,d.id).read=true;commit();break;case 'read-all':db.notifications.filter(n=>n.recipient===roleKey()).forEach(n=>n.read=true);commit('Уведомления отмечены прочитанными.');break;case 'letter-view':letterView(by(db.letters,d.id));break;case 'download-attachment':downloadAttachment(d.file);break;case 'export':download('database.json',JSON.stringify(db,null,2));toast('JSON подготовлен к скачиванию.');break;case 'retry-save':if(!conflict&&storageError&&!pending){storageError=false;syncError='';persist('Изменения сохранены.')}break;case 'reload-server':if(pending){toast('Дождитесь сохранения.',true);break}if(!storageError||confirm('Несохранённые изменения будут потеряны. Обновить данные?')){storageError=false;location.reload()}break;}}catch(err){console.error(err);toast(err.message||'Ошибка действия',true)}});
 startApp();window.addEventListener('focus',()=>refreshServer());setInterval(()=>{if(started&&!currentModal&&!storageError){if(lastPlanningDay!==today())render();else if(ensureDeadlines()){persist();render()}else refreshServer()}},30000);
 </script></body></html>
