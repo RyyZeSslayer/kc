@@ -105,6 +105,9 @@ def initialize():
             extra=(', '+', '.join(cols)) if cols else ''
             c.execute(f'CREATE TABLE IF NOT EXISTS {table} (id TEXT PRIMARY KEY, position INTEGER NOT NULL, payload TEXT NOT NULL{extra})')
             for col in refs:c.execute(f'CREATE INDEX IF NOT EXISTS idx_{table}_{col} ON {table}({col})')
+        c.execute('CREATE TABLE IF NOT EXISTS pop_receipts (id TEXT PRIMARY KEY)')
+        c.execute('CREATE TABLE IF NOT EXISTS smtp_attempts (id TEXT PRIMARY KEY, scope TEXT NOT NULL, status TEXT NOT NULL)')
+        c.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_smtp_pending ON smtp_attempts(scope) WHERE status = 'pending'")
         if c.execute('SELECT 1 FROM state_meta WHERE id=1').fetchone() is None:
             replace(c,seed_state(),1)
         c.commit()
@@ -143,16 +146,22 @@ def replace(c,d,rev):
         c.executemany(f'INSERT INTO {t} ({",".join(cols)}) VALUES ({",".join("?" for _ in cols)})',[(r['id'],i,dump(r),*(r.get(key) for key,parent in refs.values())) for i,r in enumerate(d[t])])
     c.execute('INSERT INTO state_meta (id,revision,payload) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,payload=excluded.payload',(rev,dump({'version':d['version'],'meta':d['meta']})))
 
+def read_snapshot(c):
+    rev, raw = c.execute('SELECT revision,payload FROM state_meta WHERE id=1').fetchone()
+    state = json.loads(raw)
+    for table in TABLES:
+        state[table] = [json.loads(row[0]) for row in c.execute(f'SELECT payload FROM {table} ORDER BY position')]
+    return {'revision': rev, 'state': state}
+
 def read_state():
-    c=connect()
+    c = connect()
     try:
         c.execute('BEGIN')
-        rev,raw=c.execute('SELECT revision,payload FROM state_meta WHERE id=1').fetchone()
-        d=json.loads(raw)
-        for t in TABLES:d[t]=[json.loads(row[0]) for row in c.execute(f'SELECT payload FROM {t} ORDER BY position')]
+        snapshot = read_snapshot(c)
         c.commit()
-        return {'revision':rev,'state':d}
-    finally:c.close()
+        return snapshot
+    finally:
+        c.close()
 
 def write_state(d,expected):
     c=connect()

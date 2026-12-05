@@ -15,7 +15,7 @@ if ! id smart-zhkh >/dev/null 2>&1; then useradd --system --no-create-home --she
 install -d -m 755 "$APP" "$APP/static"
 install -d -m 700 -o smart-zhkh -g smart-zhkh "$DATA"
 if [[ "$SRC" != "$APP" ]]; then
-  install -m 644 "$SRC"/{app.py,db.py,reset_db.py,seed.json} "$APP/"
+  install -m 644 "$SRC"/{app.py,db.py,mail_worker.py,mail_delivery.py,reset_db.py,seed.json} "$APP/"
   install -m 644 "$SRC/static/index.html" "$APP/static/index.html"
 fi
 if [[ ! -f "$ENV" ]]; then
@@ -51,19 +51,55 @@ UMask=0077
 [Install]
 WantedBy=multi-user.target
 EOF
+cat > /etc/systemd/system/smart-zhkh-pop.service <<EOF
+[Unit]
+Description=Smart ZHKH incoming mail
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=smart-zhkh
+Group=smart-zhkh
+WorkingDirectory=$APP
+EnvironmentFile=$ENV
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 $APP/mail_worker.py
+TimeoutStartSec=90
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=$DATA
+UMask=0077
+EOF
+cat > /etc/systemd/system/smart-zhkh-pop.timer <<'EOF'
+[Unit]
+Description=Check the Smart ZHKH POP3 mailbox
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
+EOF
 cat > /usr/local/bin/zhkh-reset <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $EUID -ne 0 ]]; then echo 'Run: sudo zhkh-reset'; exit 1; fi
 # Stop writes while making a backup and restoring the initial dataset.
-systemctl stop smart-zhkh
-trap 'systemctl start smart-zhkh' EXIT
+pop_active=false
+if systemctl is-active --quiet smart-zhkh-pop.timer; then pop_active=true; fi
+systemctl stop smart-zhkh smart-zhkh-pop.timer smart-zhkh-pop.service
+trap 'systemctl start smart-zhkh; if $pop_active; then systemctl start smart-zhkh-pop.timer; fi' EXIT
 runuser -u smart-zhkh -- env ZHKH_DB=/var/lib/smart-zhkh/database.db python3 /opt/smart-zhkh/reset_db.py --yes
 EOF
 chmod 755 /usr/local/bin/zhkh-reset
 systemctl daemon-reload
 systemctl enable smart-zhkh
 systemctl restart smart-zhkh
+systemctl enable --now smart-zhkh-pop.timer
 # Wait for the worker to initialize the SQLite tables.
 python3 - "$PORT" <<'PY'
 import sys,time,urllib.request
