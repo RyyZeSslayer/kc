@@ -55,6 +55,27 @@ with tempfile.TemporaryDirectory() as temp:
     code,res=request('GET','/api/state','i-mos:StrongTest123');assert code==200 and res['user']['role']=='inspector';assert all('passwordHash' not in x for x in res['state']['inspectors']);assert len(res['state']['appeals'])<len(d['appeals']);assert request('POST','/api/action','i-mos:StrongTest123',{'op':'archive','id':'i-len'})[0]==403
     print('OK: actual server role access, password hashes, recurrence')
     with sqlite3.connect(db.DB) as conn:assert conn.execute('pragma integrity_check').fetchone()[0]=='ok';assert not conn.execute('pragma foreign_key_check').fetchall()
+    # Repeat KНМ produces a new answer and can start the next prescription cycle.
+    rcase=next(x for x in active_cases if x['stage'] not in cases.TERMINAL and x['id']!=c['id'])
+    first=db.today()-dt.timedelta(days=2)
+    for v in cases.cv(d,rcase):
+        if v['status']=='planned':v['status']='cancelled'
+    rcase['inspectorId']=ins['id'];cases.set_stage(d,rcase,'recheck_scheduled')
+    repeat={'id':cases.uid('v'),'caseId':rcase['id'],'appealId':rcase['appealIds'][0],'inspectorId':ins['id'],'kind':'repeat','date':first.isoformat(),'time':'10:00','duration':90,'status':'planned'}
+    d['visits'].append(repeat)
+    cases.action(d,ins,{'op':'report','visitId':repeat['id'],'notes':'Исполнение не подтверждено, покрытие по-прежнему разрушено.','result':'not_eliminated','photos':[]})
+    assert cases.report_job(d,g)
+    cases.action(d,ins,{'op':'sign_report','visitId':repeat['id'],'text':'Неисполнение подтверждено осмотром.','checked':True})
+    for _ in range(150):
+        if not cases.make_draft(d,g):break
+    for letter in cases.cl(d,rcase):
+        if letter['type']=='citizen' and letter['delivery']=='draft':cases.register_letter(d,letter,'admin')
+    assert rcase['stage']=='escalated'
+    cases.action(d,ins,{'op':'renew_prescription','id':rcase['id'],'dueAt':db.today().isoformat(),'text':'Восстановить покрытие.'})
+    assert rcase['stage']=='prescribed'
+    assert not rcase.get('verifiedResult')
+    assert any(p.get('caseId')==rcase['id'] and p['status']=='issued' for p in d['prescriptions'])
+    print('OK: failed enforcement generates citizen replies and a new prescription')
     assert cases.control_due('Устраним до 10 января','2026-12-28')=='2027-01-10'
     assert cases.control_due('Осмотр 09.01, ремонт 12.01','2026-12-28') is None
     app.PASSWORD=''

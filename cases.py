@@ -230,7 +230,7 @@ def plan_cases(d,mode=0):
         earliest=max([today_s]+[workday(day(p['dueAt']),1).isoformat() for p in ps]) if repeat else today_s
         if repeat and not ps:continue
         if not repeat and not c.get('knmDue'):
-            c['knmDue']=(today()+dt.timedelta(days=30)).isoformat();changed=True
+            c['knmDue']=min((a['citizenDue'] for a in members(d,c) if a.get('citizenDue')),default=(day(c['createdAt'])+dt.timedelta(days=30)).isoformat());changed=True
         deadline=None if repeat else c['knmDue']
         tasks.append((deadline or '9999-12-31',earliest,c['id'],repeat,c))
     pending=Counter(lookup(d,'buildings',c['buildingId'])['territoryId'] for _,_,_,_,c in tasks)
@@ -312,7 +312,6 @@ def process_incoming(d,g):
     if action and due and x.get('completed') is not True:
         d['controls'].append({'id':uid('control'),'caseId':c['id'],'incomingId':r['id'],'organization':r['organization'],'action':action,'dueAt':due,'status':'open'});log(c,'Установлен контроль обещания на '+due,'GigaChat')
     if r['reportedCompleted']:
-        c['needsConfirmation']=True
         for a in members(d,c):a['recipients'][r['organization']]['response']='resolved'
     return True
 
@@ -370,16 +369,16 @@ def draft_jobs(d):
             for a in aa:
                 key=v['id']+':'+a['id']+':notice'
                 if any(l.get('autoKey')==key and l.get('delivery') not in ('superseded','cancelled') for l in ls):continue
-                if any(l['appealId']==a['id'] and l['type']=='notice' and l.get('sentAt') and v.get('noticeSentAt') for l in ls):continue
                 yield c,a,'notice','Уведомление о проверке '+a['id'],{'type':'уведомление о плановой проверке','category':c['category'],'date':v['date'],'time':v['time']},f'Дело {c["id"]}. Адрес: {addr(d,c)}. Проверка: {v["date"]} {v["time"]}.',key
         if c.get('verifiedResult') and c['stage']=='ready':
             for a in aa:
-                if any(l['appealId']==a['id'] and l['type']=='citizen' and l.get('delivery') not in ('superseded','cancelled') and l.get('caseResult')==c['verifiedResult'] for l in ls):continue
+                key=a['id']+':final:'+(c.get('resultVisitId') or c['verifiedResult'])
+                if any(l['appealId']==a['id'] and l['type']=='citizen' and l.get('delivery') not in ('superseded','cancelled') and l.get('caseResult')==c['verifiedResult'] and (not c.get('resultVisitId') or l.get('autoKey')==key) for l in ls):continue
                 result=RESULTS.get(c['verifiedResult'],'Результат подтверждён МРК')
-                yield c,a,'citizen','Ответ на '+a['id'],{'type':'ответ гражданину','category':c['category'],'verified_result':result},f'Дело {c["id"]}. Обращение {a["id"]}. Адрес: {addr(d,c)}. {result}.',a['id']+':final:'+c['verifiedResult']
+                yield c,a,'citizen','Ответ на '+a['id'],{'type':'ответ гражданину','category':c['category'],'verified_result':result},f'Дело {c["id"]}. Обращение {a["id"]}. Адрес: {addr(d,c)}. {result}.',key
         for p in d['prescriptions']:
             if p['appealId'] not in c['appealIds'] or p['status']!='issued' or privacy(d,c)['blocked']:continue
-            if any(l.get('autoKey')==p['id']+':prescription' or l['type']=='prescription' and l['appealId']==p['appealId'] for l in ls):continue
+            if any(l.get('autoKey')==p['id']+':prescription' for l in ls):continue
             yield c,aa[0],'prescription','Контроль предписания '+c['id'],{'type':'сопроводительное письмо','category':c['category'],'due':p['dueAt']},f'Дело {c["id"]}. Адрес: {addr(d,c)}. Срок исполнения: {p["dueAt"]}.',p['id']+':prescription'
 
 def make_draft(d,g):
@@ -407,10 +406,15 @@ def register_letter(d,l,actor):
             if not r.get('sentAt'):
                 r.update(sentAt=today().isoformat(),dueAt=workday(today(),3).isoformat(),response='pending');a['history'].append({'at':now(),'text':'Запрос зарегистрирован по общему делу '+c['id']+' · '+l['type']})
         if c['stage']=='new':set_stage(d,c,'waiting')
+    if l['type']=='notice':
+        v=next((v for v in cv(d,c) if v['status']=='planned' and str(l.get('autoKey','')).startswith(v['id']+':')),None)
+        if v:
+            v['confirmed']=True
+            v['noticeSentAt']=l['sentAt']
     if l['type'] in ('citizen','notice'):
         lookup(d,'appeals',l['appealId'])['history'].append({'at':now(),'text':'Зарегистрирован '+('отдельный итоговый ответ' if l['type']=='citizen' else 'отдельное уведомление о выезде')+' · '+c['id']})
     if l['type']=='citizen':
-        if c.get('verifiedResult') and all(any(x['type']=='citizen' and x['appealId']==a['id'] and x.get('caseResult')==c['verifiedResult'] and x.get('delivery')=='registered_only' for x in cl(d,c)) for a in members(d,c)):
+        if c.get('verifiedResult') and all(any(x['type']=='citizen' and x['appealId']==a['id'] and x.get('caseResult')==c['verifiedResult'] and x.get('delivery')=='registered_only' and (not c.get('resultVisitId') or x.get('autoKey')==a['id']+':final:'+c['resultVisitId']) for x in cl(d,c)) for a in members(d,c)):
             set_stage(d,c,'escalated' if c['verifiedResult']=='not_eliminated' else 'closed');log(c,'По всем заявителям зарегистрированы отдельные ответы',actor)
     log(c,'Письмо зарегистрировано в исходящих; SMTP не подключён',actor)
 
@@ -483,6 +487,9 @@ def action(d,user,p):
         if m['state']!='pending':raise ValueError('Совпадение уже рассмотрено')
         if op=='reject_match':m['state']='rejected';return None
         c=merge(d,lookup(d,'cases',m['left']),lookup(d,'cases',m['right']),m['reason'],actor);m.update(state='merged',target=c['id']);return c['id']
+    if op=='ingest_appeal':
+        if not admin:raise PermissionError('Только администратор')
+        return ingest_appeal(d,p)
     if op in ('receive','link_incoming'):
         if not admin:raise PermissionError('Только администратор')
         if op=='link_incoming':
@@ -526,12 +533,24 @@ def action(d,user,p):
         if r['result']=='violation':
             d['prescriptions'].append({'id':uid('p'),'caseId':c['id'],'appealId':c['appealIds'][0],'issuedAt':today().isoformat(),'dueAt':r['prescriptionDue'],'text':r['prescriptionText'],'attachments':[],'status':'issued'});set_stage(d,c,'prescribed')
         else:
-            c.update(verifiedResult=r['result'],needsConfirmation=False);set_stage(d,c,'ready')
+            c.update(verifiedResult=r['result'],resultVisitId=v['id'],needsConfirmation=False);set_stage(d,c,'ready')
             for q in d['controls']:
                 if q['caseId']==c['id'] and q['status']=='open':q.update(status='confirmed' if r['result']!='not_eliminated' else 'not_fulfilled',confirmedAt=now())
             for x in d['prescriptions']:
                 if x['appealId'] in c['appealIds'] and x['status']=='issued':x['status']=r['result']
         log(c,'Отчёт проверен и подписан в кабинете',actor);notice(d,c,'admin','Получен подтверждённый отчёт инспектора; система подготовит ответы');return c['id']
+    if op=='renew_prescription':
+        c=lookup(d,'cases',p['id'])
+        if not active(c) or not actor_can(d,user,c.get('inspectorId')):raise PermissionError('Нет доступа к делу')
+        if c['stage']!='escalated' or c.get('verifiedResult')!='not_eliminated':raise ValueError('Сначала зарегистрируйте ответы по неисполненному предписанию')
+        due=day(p['dueAt']);requirement=str(p.get('text','')).strip()
+        if due<today() or not requirement or len(requirement)>2000:raise ValueError('Укажите требование и срок не раньше сегодняшнего дня')
+        d['prescriptions'].append({'id':uid('p'),'caseId':c['id'],'appealId':c['appealIds'][0],'issuedAt':today().isoformat(),'dueAt':due.isoformat(),'text':requirement,'attachments':[],'status':'issued'})
+        c.pop('verifiedResult',None);c.pop('resultVisitId',None)
+        for a in members(d,c):
+            if a['stage']=='escalated':a.update(stage='prescribed',outcome=None)
+        set_stage(d,c,'prescribed');log(c,'Выдано новое предписание со сроком '+due.isoformat(),actor)
+        return c['id']
     if not admin:raise PermissionError('Только администратор')
     c=lookup(d,'cases',p['id'])
     if not active(c):raise ValueError('Откройте актуальное дело')
