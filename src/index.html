@@ -183,7 +183,7 @@ select[hidden] { display: none; }
 .schedule-card strong{color:var(--blue)}.schedule-card small{color:var(--muted)}
 @media(max-width:850px){.schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.schedule-grid{grid-template-columns:1fr}}
-</style>
+.match-group{padding:12px 18px;border-top:1px solid var(--border)}.match-group summary{cursor:pointer}.match-group[open] summary{margin-bottom:10px}.match-pair{margin-top:10px;padding-block:8px;border-top:1px solid currentColor}.match-pair button{margin:5px 5px 0 0}</style>
 <script>
 (() => {
   const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -275,7 +275,31 @@ function persist(message=''){if(!started)return;changeSeq++;if(storageError){syn
 function commit(message){ensureDeadlines();persist(message);render()}
 window.addEventListener('beforeunload',e=>{if(pending||storageError){e.preventDefault();e.returnValue=''}});
 function toast(msg,error=false){const el=document.createElement('div');el.className='toast'+(error?' error':'');el.textContent=msg;$('#toasts').append(el);setTimeout(()=>el.remove(),4600)}
-function flaggedHouses(){return db.buildings.map(b=>{let as=db.appeals.filter(a=>a.buildingId===b.id&&a.createdAt>=addDays(today(),-30)&&a.createdAt<=today()),counts={};for(const a of as)counts[a.category]=(counts[a.category]||0)+1;let top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]||['—',0],late=as.filter(a=>status(a)==='overdue'||(assigned(a)&&a.knmDue<today()&&!db.visits.some(v=>v.appealId===a.id&&v.kind==='initial'&&v.status==='done'))).length,open=as.filter(active).length;return {b,as,top,late,open}}).filter(x=>x.top[1]>=2||x.late>0).sort((a,b)=>b.as.length-a.as.length||b.late-a.late||a.b.address.localeCompare(b.b.address,"ru"))}
+function flaggedHouses(){
+  const end=today(), start=addDays(end,-29), week=addDays(end,-6), previous=addDays(end,-13);
+  return db.buildings.map(b=>{
+    const as=db.appeals.filter(a=>a.buildingId===b.id && a.createdAt>=start && a.createdAt<=end);
+    const topics=new Map();
+    for(const a of as){
+      if(!topics.has(a.category))topics.set(a.category,[]);
+      topics.get(a.category).push(a);
+    }
+    const signals=Array.from(topics,([category,items])=>{
+      const recent=items.filter(a=>a.createdAt>=week).length;
+      const prior=items.filter(a=>a.createdAt>=previous && a.createdAt<week).length;
+      return {category,count:items.length,recent,prior,rising:recent>=2 && recent>prior};
+    }).sort((a,b)=>Number(b.rising)-Number(a.rising)||b.recent-a.recent||b.count-a.count);
+    const lead=signals[0];
+    const late=as.filter(a=>status(a)==='overdue'||(active(a)&&assigned(a)&&a.knmDue&&a.knmDue<end&&!db.visits.some(v=>v.appealId===a.id&&v.kind==='initial'&&v.status==='done'))).length;
+    return {b,as,lead,top:[lead?.category,lead?.count],late,open:as.filter(active).length,
+      repeated:signals.some(x=>x.count>=2)};
+  }).filter(x=>x.repeated||x.late).sort((a,b)=>Number(b.lead.rising)-Number(a.lead.rising)||b.late-a.late||b.lead.count-a.lead.count||a.b.address.localeCompare(b.b.address,'ru'));
+}
+function earlySignals(houses){
+  return panel('Что проверить в первую очередь',houses.length?houses.slice(0,3).map(({b,lead,late})=>
+    '<div class="list-row"><div class="list-content"><strong>'+esc(territory(b.territoryId)?.city)+', '+esc(b.address)+'</strong><p>'+esc(lead.category)+' · за 7 дней: '+lead.recent+' · за предыдущие 7: '+lead.prior+' · за 30 дней: '+lead.count+'</p></div><div>'+ (lead.rising?'Рост обращений':'')+(late?' · Просрочено по дому: '+late:'')+'</div>'+btn('Открыть','house',{id:b.id},'small link')+'</div>').join(''):empty('Повторных обращений и просрочек за 30 дней нет'),'Сначала рост обращений по одной теме, затем просрочки по дому и число обращений',btn('Все дома','nav',{page:'houses'},'small link'));
+}
+
 function btn(label,action,attrs={},kind='',icon=''){return `<button type="button" class="btn ${kind}" data-action="${esc(action)}" ${Object.entries(attrs).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ')}>${icon?ico(icon):''}${esc(label)}</button>`}
 function field(label,name,value='',type='text',extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`};function textfield(label,name,value='',rows=5,extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><textarea id="f-${name}" name="${name}" rows="${rows}" ${extra}>${esc(value)}</textarea></div>`};function selectField(label,name,opts,selected='',extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><select id="f-${name}" name="${name}" ${extra}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`};function empty(msg,desc=''){return `<div class="empty">${ico('inbox')}<strong>${esc(msg)}</strong>${esc(desc)}</div>`};function panel(title,body,sub='',action=''){return `<section class="panel"><div class="panel-head"><div><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${action}</div>${body}</section>`};function head(title,subtitle,actions=''){return `<div class="page-head"><div><h1>${esc(title)}</h1>${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ""}</div><div class="actions">${actions}</div></div>`}
 const pageNames={dashboard:'Обзор',appeals:'Обращения',houses:'Проблемные дома',directory:'Справочник инспекторов',visits:'Мои выезды',calendar:'Календарь',notifications:'Уведомления',letters:'Журнал писем',data:'Данные и настройки',detail:'Карточка обращения'};
@@ -549,7 +573,7 @@ function addInspectorProfile(){
       directoryQ='';closeModal();commit('Профиль добавлен.');
     });
 }
-function renderDashboard(){if(role==='inspector')return renderInspectorDashboard();let as=db.appeals,over=as.filter(a=>status(a)==='overdue'),needs=as.filter(a=>['new','overdue','needs_inspection','ready'].includes(status(a))).sort((a,b)=>['overdue','needs_inspection','ready','new'].indexOf(status(a))-['overdue','needs_inspection','ready','new'].indexOf(status(b))||a.createdAt.localeCompare(b.createdAt)),rs=flaggedHouses(),unread=db.notifications.filter(n=>n.recipient==='admin'&&!n.read);return head('Обзор обращений','Оперативная работа с обращениями жителей и контроль сроков',btn('Новое обращение','new',{},'primary','plus'))+`<div class="hero"><div class="hero-left"><div class="hero-icon">${ico('spark',true)}</div><div><div class="kicker">Раннее выявление проблем</div><h2>${rs.length?`${rs.length} ${rs.length%10===1&&rs.length%100!==11?'дом требует':rs.length%10>=2&&rs.length%10<=4&&!(rs.length%100>=12&&rs.length%100<=14)?'дома требуют':'домов требуют'} внимания`:'Системные сигналы не выявлены'}</h2><p>Повторные обращения и просрочки за последние 30 дней.</p></div></div>${btn('Проблемные дома','nav',{page:'houses'},'','arrow')}</div><div class="stats">${stat('Всего обращений',as.length,'В единой базе','inbox','','filter',{stage:'all'})}${stat('Новые',as.filter(a=>a.stage==='new').length,'Нужно подготовить запросы','file','blue','filter',{stage:'new'})}${stat('Просрочены',over.length,'3 рабочих дня истекли','clock','red','filter',{stage:'overdue'})}${stat('На контроле КНМ',as.filter(assigned).length,'Назначены инспекторам','clipboard','amber','filter',{stage:'inspection'})}</div><div class="columns">${inspectorAssignments()}${panel('Проблемные дома',houseStatsTable(rs.slice(0,4),true),'Обращения за 30 дней',btn('Смотреть','nav',{page:'houses'},'small link'))}</div>${btn('Контроль ответов УК и ОМСУ','nav',{page:'letters'},'','mail')}${residentReviewQueue()}${caseReviewPanel()}<div class="columns">${panel('Последние уведомления',notificationList(unread.slice(0,4),true),'Контроль сроков и ответов',btn('Все','nav',{page:'notifications'},'small link'))}${panel('Порядок обработки',`<div class="panel-body"><div class="list-row"><div class="list-icon">${ico('mail')}</div><div class="list-content"><strong>Запрос в УК и ОМСУ</strong><p>Два отдельных обезличенных шаблона, срок ответа — 3 рабочих дня.</p></div></div><div class="list-row"><div class="list-icon">${ico('route')}</div><div class="list-content"><strong>КНМ и планирование</strong><p>Распределение инспекторов, календарь и повторные выезды.</p></div></div><div class="list-row"><div class="list-icon">${ico('shield')}</div><div class="list-content"><strong>Ответ жителю</strong><p>Редактируемое письмо и история действий. Внешняя отправка не выполняется.</p></div></div></div>`,'Этапы работы')}</div>`}
+function renderDashboard(){if(role==='inspector')return renderInspectorDashboard();let as=db.appeals,over=as.filter(a=>status(a)==='overdue'),needs=as.filter(a=>['new','overdue','needs_inspection','ready'].includes(status(a))).sort((a,b)=>['overdue','needs_inspection','ready','new'].indexOf(status(a))-['overdue','needs_inspection','ready','new'].indexOf(status(b))||a.createdAt.localeCompare(b.createdAt)),rs=flaggedHouses(),unread=db.notifications.filter(n=>n.recipient==='admin'&&!n.read);return head('Обзор обращений','Оперативная работа с обращениями жителей и контроль сроков',btn('Новое обращение','new',{},'primary','plus'))+earlySignals(rs)+`<div class="stats">${stat('Всего обращений',as.length,'В единой базе','inbox','','filter',{stage:'all'})}${stat('Новые',as.filter(a=>a.stage==='new').length,'Нужно подготовить запросы','file','blue','filter',{stage:'new'})}${stat('Просрочены',over.length,'3 рабочих дня истекли','clock','red','filter',{stage:'overdue'})}${stat('На контроле КНМ',as.filter(assigned).length,'Назначены инспекторам','clipboard','amber','filter',{stage:'inspection'})}</div><div class="columns">${inspectorAssignments()}${panel('Проблемные дома',houseStatsTable(rs.slice(0,4),true),'Обращения за 30 дней',btn('Смотреть','nav',{page:'houses'},'small link'))}</div>${btn('Контроль ответов УК и ОМСУ','nav',{page:'letters'},'','mail')}${residentReviewQueue()}${caseReviewPanel()}<div class="columns">${panel('Последние уведомления',notificationList(unread.slice(0,4),true),'Контроль сроков и ответов',btn('Все','nav',{page:'notifications'},'small link'))}${panel('Порядок обработки',`<div class="panel-body"><div class="list-row"><div class="list-icon">${ico('mail')}</div><div class="list-content"><strong>Запрос в УК и ОМСУ</strong><p>Два отдельных обезличенных шаблона, срок ответа — 3 рабочих дня.</p></div></div><div class="list-row"><div class="list-icon">${ico('route')}</div><div class="list-content"><strong>КНМ и планирование</strong><p>Распределение инспекторов, календарь и повторные выезды.</p></div></div><div class="list-row"><div class="list-icon">${ico('shield')}</div><div class="list-content"><strong>Ответ жителю</strong><p>Редактируемое письмо и история действий. Внешняя отправка не выполняется.</p></div></div></div>`,'Этапы работы')}</div>`}
 function renderAppeals(){let filtered=db.appeals.filter(a=>(filters.stage==='all'||(filters.stage==='inspection'?assigned(a):status(a)===filters.stage))&&(filters.territory==='all'||building(a)?.territoryId===filters.territory)&&(filters.building==='all'||a.buildingId===filters.building)&&(!filters.q||[a.id,addr(a),a.category,a.source,citizen(a)?.name].join(' ').toLowerCase().includes(filters.q.toLowerCase()))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id));return head('Обращения граждан','Единая очередь из всех источников',btn('Новое обращение','new',{},'primary','plus'))+`<section class="panel"><div class="toolbar"><div class="search">${ico('search')}<input id="appeal-q" placeholder="Поиск по адресу, номеру, категории…" value="${esc(filters.q)}" aria-label="Поиск обращений"></div><select class="control" id="stage-filter" aria-label="Статус"><option value="all">Все статусы</option><option value="inspection" ${filters.stage==='inspection'?'selected':''}>На контроле КНМ</option>${Object.entries(statusMap).map(([k,v])=>`<option value="${k}" ${filters.stage===k?'selected':''}>${v[0]}</option>`).join('')}</select><select id="territory-filter" class="control" aria-label="Территория"><option value="all">Все территории</option>${db.territories.map(t=>`<option value="${esc(t.id)}" ${filters.territory===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>${btn('Сбросить','clear-filters',{},'small')}${filters.building!=='all'?`<span class="chip">Дом: ${esc(by(db.buildings,filters.building)?.address)}</span>`:''}</div>${tableAppeals(filtered)}<div class="table-foot">Показано ${filtered.length} из ${db.appeals.length}</div></section>`}
 function renderHouses() {
   return head("Проблемные дома", "Обращения за последние 30 дней") +
@@ -607,11 +631,21 @@ function caseComparison(a,b,x,y){
 }
 function caseReviewPanel(){
   if(!caseSuggestions.length)return '';
-  return panel('Возможные совпадения',caseSuggestions.map(({owner,member,reason,eligible})=>
-    '<div class="panel-body"><strong>'+esc(addr(owner))+'</strong><p>'+esc(reason)+'</p>'+
-    [owner,member].map(a=>'<p>'+btn(a.id,'open',{id:a.id},'small link')+' '+esc(a.publicDescription||a.description)+'</p>').join('')+
-    (eligible?btn('Объединить','case-accept',{id:member.id,owner:owner.id},'small primary'):'<p>У обоих дел уже есть самостоятельная работа.</p>')+
-    btn('Оставить отдельно','case-reject',{id:member.id,owner:owner.id},'small')+'</div>').join(''));
+  const groups=new Map();
+  for(const pair of caseSuggestions){
+    const key=pair.owner.buildingId;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(pair);
+  }
+  return panel('Возможные совпадения',Array.from(groups.values(),pairs=>{
+    const appeals=new Map();
+    for(const {owner,member} of pairs){appeals.set(owner.id,owner);appeals.set(member.id,member);}
+    return '<details class="match-group"><summary><strong>'+esc(addr(pairs[0].owner))+'</strong> · обращений: '+appeals.size+' · пар для проверки: '+pairs.length+'</summary>'+
+      Array.from(appeals.values(),a=>'<div>'+btn(a.id,'open',{id:a.id},'small link')+' '+esc(a.publicDescription||a.description)+'</div>').join('')+
+      pairs.map(({owner,member,reason,eligible})=>'<div class="match-pair"><strong>'+esc(owner.id)+' / '+esc(member.id)+'</strong><div>'+esc(reason)+'</div>'+
+        (eligible?btn('Объединить','case-accept',{id:member.id,owner:owner.id},'small primary'):'<small>Оба дела уже в работе.</small>')+
+        btn('Оставить отдельно','case-reject',{id:member.id,owner:owner.id},'small')+'</div>').join('')+'</details>';
+  }).join(''),'Раскройте адрес, чтобы сравнить обращения');
 }
 function decideCase(member,ownerId,accept){
   const proposal=caseSuggestions.find(p=>p.member===member && p.owner.id===ownerId);
