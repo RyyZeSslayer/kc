@@ -8,7 +8,6 @@ PASSWORD=os.getenv('ZHKH_PASSWORD','');USER=os.getenv('ZHKH_USER','zhkh');MAX_BO
 
 def auth(environ,d):
     header=environ.get('HTTP_AUTHORIZATION','')
-    if not header and not PASSWORD:return {'id':'admin','role':'admin','name':'Администратор МРК'}
     try:
         if not header.startswith('Basic '):return None
         raw=base64.b64decode(header[6:],validate=True).decode('utf-8');u,p=raw.split(':',1)

@@ -55,4 +55,23 @@ with tempfile.TemporaryDirectory() as temp:
     code,res=request('GET','/api/state','i-mos:StrongTest123');assert code==200 and res['user']['role']=='inspector';assert all('passwordHash' not in x for x in res['state']['inspectors']);assert len(res['state']['appeals'])<len(d['appeals']);assert request('POST','/api/action','i-mos:StrongTest123',{'op':'archive','id':'i-len'})[0]==403
     print('OK: actual server role access, password hashes, recurrence')
     with sqlite3.connect(db.DB) as conn:assert conn.execute('pragma integrity_check').fetchone()[0]=='ok';assert not conn.execute('pragma foreign_key_check').fetchall()
+    assert cases.control_due('Устраним до 10 января','2026-12-28')=='2027-01-10'
+    assert cases.control_due('Осмотр 09.01, ремонт 12.01','2026-12-28') is None
+    app.PASSWORD=''
+    assert request('GET','/api/state',None)[0]==401
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    barrier=Barrier(2)
+    def competing_save(label):
+        snapshot=db.read_state()
+        snapshot['state']['meta']['testWriter']=label
+        barrier.wait()
+        try:
+            db.write_state(snapshot['state'],snapshot['revision'])
+            return label
+        except db.Conflict:return None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        winners=[x for x in pool.map(competing_save,['first','second']) if x]
+    assert winners==[db.read_state()['state']['meta']['testWriter']]
+    print('OK: January deadlines, ambiguous dates, empty password and concurrent revisions')
     db.reset_state();assert len(db.read_state()['state']['appeals'])==30;assert not db.read_state()['state']['cases'];print('OK: SQLite integrity and reset; original DB untouched')

@@ -278,14 +278,17 @@ def plan_cases(d,mode=0):
 def control_due(text,received):
     # Explicit dates or Russian relative weekdays, anchored to receipt, not today.
     s=str(text).lower();base=day(received)
-    m=re.search(r'\b(20\d\d-\d\d-\d\d)\b',s)
-    if m:
-        try:return day(m[1]).isoformat()
+    months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']
+    dates=set()
+    pattern=r'\b(?:(20\d\d-\d\d-\d\d)|(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?|(\d{1,2})\s+('+'|'.join(months)+r')(?:\s+(\d{4}))?)\b'
+    for m in re.finditer(pattern,s):
+        try:
+            if m[1]:dates.add(day(m[1]).isoformat());continue
+            month=int(m[3]) if m[3] else months.index(m[6])+1
+            year=int(m[4] or m[7] or (base.year+(month<base.month)))
+            dates.add(dt.date(year,month,int(m[2] or m[5])).isoformat())
         except ValueError:return None
-    m=re.search(r'\b(\d{1,2})[./](\d{1,2})(?:[./](20\d\d))?\b',s)
-    if m:
-        try:return dt.date(int(m[3] or base.year),int(m[2]),int(m[1])).isoformat()
-        except ValueError:return None
+    if dates:return next(iter(dates)) if len(dates)==1 else None
     weekdays=['понедельник','вторник','сред','четверг','пятниц','суббот','воскресень']
     for i,w in enumerate(weekdays):
         if re.search(r'(?:к|до|в)\s+'+w,s):return (base+dt.timedelta(days=(i-base.weekday())%7)).isoformat()
