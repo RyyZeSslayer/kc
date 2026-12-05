@@ -6,7 +6,8 @@
     "dataType": "synthetic",
     "territorySource": "https://39.rosstat.gov.ru/list_of_municipalities",
     "citySource": "https://www.klgd.ru/docs/norms/texts/re140_09.php",
-    "routing": "Synthetic relative coordinates in kilometres; not real geolocation or road distances."
+    "routing": "Synthetic relative coordinates in kilometres; not real geolocation or road distances.",
+    "datasetVersion": "expanded-60-v1"
   },
   "territories": [
     {
@@ -1000,6 +1001,201 @@
         "xKm": 90.4,
         "yKm": 40.2
       }
+    },
+    {
+      "id": "b101",
+      "territoryId": "len",
+      "address": "ул. Северная, 36",
+      "zone": "len-expanded",
+      "ukId": "uk-len",
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 1.0,
+        "yKm": 0.25
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b102",
+      "territoryId": "len",
+      "address": "ул. Северная, 42",
+      "zone": "len-expanded",
+      "ukId": "uk-len",
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 1.2,
+        "yKm": 0.35
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b103",
+      "territoryId": "len",
+      "address": "ул. Янтарная, 11",
+      "zone": "len-expanded",
+      "ukId": "uk-len",
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 7.25,
+        "yKm": 3.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b104",
+      "territoryId": "len",
+      "address": "ул. Янтарная, 15",
+      "zone": "len-expanded",
+      "ukId": "uk-len",
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 7.5,
+        "yKm": 3.3
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b105",
+      "territoryId": "cen",
+      "address": "ул. Парковая, 29",
+      "zone": "cen-expanded",
+      "ukId": "uk-cen",
+      "omsuId": "oms-cen",
+      "demoPosition": {
+        "xKm": -5.6,
+        "yKm": -1.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b106",
+      "territoryId": "mos",
+      "address": "ул. Южная, 9",
+      "zone": "mos-expanded",
+      "ukId": "uk-mos",
+      "omsuId": "oms-mos",
+      "demoPosition": {
+        "xKm": 0.3,
+        "yKm": -6.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b107",
+      "territoryId": "gur",
+      "address": "ул. Садовая, 12",
+      "zone": "gur-expanded",
+      "ukId": "uk-gur",
+      "omsuId": "oms-gur",
+      "demoPosition": {
+        "xKm": 9.4,
+        "yKm": 8.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b108",
+      "territoryId": "zel",
+      "address": "ул. Морская, 7",
+      "zone": "zel-expanded",
+      "ukId": "uk-zel",
+      "omsuId": "oms-zel",
+      "demoPosition": {
+        "xKm": -13.4,
+        "yKm": 28.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b109",
+      "territoryId": "svetg",
+      "address": "ул. Курортная, 14",
+      "zone": "svetg-expanded",
+      "ukId": "uk-svetg",
+      "omsuId": "oms-svetg",
+      "demoPosition": {
+        "xKm": -34.6,
+        "yKm": 27.1
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b110",
+      "territoryId": "nem",
+      "address": "ул. Речная, 20",
+      "zone": "nem-expanded",
+      "ukId": "uk-nem",
+      "omsuId": "oms-nem",
+      "demoPosition": {
+        "xKm": 90.6,
+        "yKm": 40.5
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b111",
+      "territoryId": "balt",
+      "address": "ул. Портовая, 6",
+      "zone": "balt-expanded",
+      "ukId": "uk-balt",
+      "omsuId": "oms-balt",
+      "demoPosition": {
+        "xKm": -44.7,
+        "yKm": -20.2
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b112",
+      "territoryId": "gusev",
+      "address": "ул. Школьная, 15",
+      "zone": "gusev-expanded",
+      "ukId": "uk-gusev",
+      "omsuId": "oms-gusev",
+      "demoPosition": {
+        "xKm": 105.3,
+        "yKm": -12.1
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b113",
+      "territoryId": "sog",
+      "address": "ул. Набережная, 8",
+      "zone": "sog-expanded",
+      "ukId": "uk-sog",
+      "omsuId": "oms-sog",
+      "demoPosition": {
+        "xKm": 91,
+        "yKm": 49
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b114",
+      "territoryId": "chern",
+      "address": "ул. Солнечная, 16",
+      "zone": "chern-expanded",
+      "ukId": "uk-chern",
+      "omsuId": "oms-chern",
+      "demoPosition": {
+        "xKm": 85,
+        "yKm": -5
+      },
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "b115",
+      "territoryId": "len",
+      "address": "ул. Северная, 48",
+      "zone": "len-expanded",
+      "ukId": "uk-len",
+      "omsuId": "oms-len",
+      "demoPosition": {
+        "xKm": 1.45,
+        "yKm": 0.4
+      },
+      "seedBatch": "expanded-60-v1"
     }
   ],
   "citizens": [
@@ -1212,6 +1408,246 @@
       "email": "citizen30@example.invalid",
       "phone": "+7 000 000-30-00",
       "apartment": "40"
+    },
+    {
+      "id": "c101",
+      "name": "Условный Житель 101",
+      "email": "citizen101@example.invalid",
+      "phone": "",
+      "apartment": "21",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c102",
+      "name": "Условный Житель 102",
+      "email": "citizen102@example.invalid",
+      "phone": "",
+      "apartment": "22",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c103",
+      "name": "Условный Житель 103",
+      "email": "citizen103@example.invalid",
+      "phone": "",
+      "apartment": "23",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c104",
+      "name": "Условный Житель 104",
+      "email": "citizen104@example.invalid",
+      "phone": "",
+      "apartment": "24",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c105",
+      "name": "Условный Житель 105",
+      "email": "citizen105@example.invalid",
+      "phone": "",
+      "apartment": "25",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c106",
+      "name": "Условный Житель 106",
+      "email": "citizen106@example.invalid",
+      "phone": "",
+      "apartment": "26",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c107",
+      "name": "Условный Житель 107",
+      "email": "citizen107@example.invalid",
+      "phone": "",
+      "apartment": "27",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c108",
+      "name": "Условный Житель 108",
+      "email": "citizen108@example.invalid",
+      "phone": "",
+      "apartment": "28",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c109",
+      "name": "Условный Житель 109",
+      "email": "citizen109@example.invalid",
+      "phone": "",
+      "apartment": "29",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c110",
+      "name": "Условный Житель 110",
+      "email": "citizen110@example.invalid",
+      "phone": "",
+      "apartment": "30",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c111",
+      "name": "Условный Житель 111",
+      "email": "citizen111@example.invalid",
+      "phone": "",
+      "apartment": "31",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c112",
+      "name": "Условный Житель 112",
+      "email": "citizen112@example.invalid",
+      "phone": "",
+      "apartment": "32",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c113",
+      "name": "Условный Житель 113",
+      "email": "citizen113@example.invalid",
+      "phone": "",
+      "apartment": "33",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c114",
+      "name": "Условный Житель 114",
+      "email": "citizen114@example.invalid",
+      "phone": "",
+      "apartment": "34",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c115",
+      "name": "Условный Житель 115",
+      "email": "citizen115@example.invalid",
+      "phone": "",
+      "apartment": "35",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c116",
+      "name": "Условный Житель 116",
+      "email": "citizen116@example.invalid",
+      "phone": "",
+      "apartment": "36",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c117",
+      "name": "Условный Житель 117",
+      "email": "citizen117@example.invalid",
+      "phone": "",
+      "apartment": "37",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c118",
+      "name": "Условный Житель 118",
+      "email": "citizen118@example.invalid",
+      "phone": "",
+      "apartment": "38",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c119",
+      "name": "Условный Житель 119",
+      "email": "citizen119@example.invalid",
+      "phone": "",
+      "apartment": "39",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c120",
+      "name": "Условный Житель 120",
+      "email": "citizen120@example.invalid",
+      "phone": "",
+      "apartment": "40",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c121",
+      "name": "Условный Житель 121",
+      "email": "citizen121@example.invalid",
+      "phone": "",
+      "apartment": "41",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c122",
+      "name": "Условный Житель 122",
+      "email": "citizen122@example.invalid",
+      "phone": "",
+      "apartment": "42",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c123",
+      "name": "Условный Житель 123",
+      "email": "citizen123@example.invalid",
+      "phone": "",
+      "apartment": "43",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c124",
+      "name": "Условный Житель 124",
+      "email": "citizen124@example.invalid",
+      "phone": "",
+      "apartment": "44",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c125",
+      "name": "Условный Житель 125",
+      "email": "citizen125@example.invalid",
+      "phone": "",
+      "apartment": "45",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c126",
+      "name": "Условный Житель 126",
+      "email": "citizen126@example.invalid",
+      "phone": "",
+      "apartment": "46",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c127",
+      "name": "Условный Житель 127",
+      "email": "citizen127@example.invalid",
+      "phone": "",
+      "apartment": "47",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c128",
+      "name": "Условный Житель 128",
+      "email": "citizen128@example.invalid",
+      "phone": "",
+      "apartment": "48",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c129",
+      "name": "Условный Житель 129",
+      "email": "citizen129@example.invalid",
+      "phone": "",
+      "apartment": "49",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "c130",
+      "name": "Условный Житель 130",
+      "email": "citizen130@example.invalid",
+      "phone": "",
+      "apartment": "50",
+      "seedBatch": "expanded-60-v1"
     }
   ],
   "appeals": [
@@ -2674,6 +3110,1634 @@
       "attachments": [],
       "outcome": null,
       "notes": ""
+    },
+    {
+      "id": "ЖКХ-1101",
+      "buildingId": "b101",
+      "citizenId": "c101",
+      "category": "Кровля",
+      "description": "После сильного дождя вода проникала через стык кровельных листов над вторым подъездом.",
+      "publicDescription": "После сильного дождя вода проникала через стык кровельных листов над вторым подъездом.",
+      "source": "Госуслуги",
+      "createdAt": "2026-10-21",
+      "stage": "closed",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-10-21",
+          "dueAt": "2026-10-26",
+          "response": "resolved",
+          "replyAt": "2026-10-22",
+          "replyText": "Работы выполнены; результат зафиксирован в материалах."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-10-21",
+          "dueAt": "2026-10-26",
+          "response": "resolved",
+          "replyAt": "2026-10-22",
+          "replyText": "Работы выполнены; результат зафиксирован в материалах."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-10-21T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-10-21T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-10-21T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-10-22T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-10-22T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-10-30T14:00:00",
+          "text": "Устранение протечки подтверждено повторным осмотром."
+        }
+      ],
+      "attachments": [],
+      "outcome": "eliminated",
+      "notes": "Подтверждён результат прежнего ремонта. Случай закрыт.",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1102",
+      "buildingId": "b101",
+      "citizenId": "c102",
+      "category": "Кровля",
+      "description": "После ремонта кровли над вторым подъездом снова появились мокрые пятна на потолке.",
+      "publicDescription": "После ремонта кровли над вторым подъездом снова появились мокрые пятна на потолке.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-11-30",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1103",
+      "buildingId": "b101",
+      "citizenId": "c103",
+      "category": "Кровля",
+      "description": "При последнем ливне вновь потекло с потолка второго подъезда; прежний ремонт не помог.",
+      "publicDescription": "При последнем ливне вновь потекло с потолка второго подъезда; прежний ремонт не помог.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-03",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1104",
+      "buildingId": "b102",
+      "citizenId": "c104",
+      "category": "Лифт",
+      "description": "В первом подъезде двери лифта открываются и закрываются несколько раз, кабина не начинает движение.",
+      "publicDescription": "В первом подъезде двери лифта открываются и закрываются несколько раз, кабина не начинает движение.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-11-30",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1105",
+      "buildingId": "b102",
+      "citizenId": "c105",
+      "category": "Лифт",
+      "description": "Во втором подъезде лифт издаёт скрежет при движении между этажами; двери исправны.",
+      "publicDescription": "Во втором подъезде лифт издаёт скрежет при движении между этажами; двери исправны.",
+      "source": "Госуслуги",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-03T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1106",
+      "buildingId": "b1",
+      "citizenId": "c106",
+      "category": "Отопление",
+      "description": "В третьем подъезде радиаторы остаются холодными, хотя подача тепла в соседний подъезд есть.",
+      "publicDescription": "В третьем подъезде радиаторы остаются холодными, хотя подача тепла в соседний подъезд есть.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-11-27",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-27T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1107",
+      "buildingId": "b103",
+      "citizenId": "c107",
+      "category": "Электроснабжение",
+      "description": "В первом подъезде перестало работать освещение на лестницах и у входа.",
+      "publicDescription": "В первом подъезде перестало работать освещение на лестницах и у входа.",
+      "source": "Горячая линия",
+      "createdAt": "2026-11-27",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-27T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1108",
+      "buildingId": "b103",
+      "citizenId": "c108",
+      "category": "Электроснабжение",
+      "description": "Лестничные площадки первого подъезда остаются без света после нескольких заявок.",
+      "publicDescription": "Лестничные площадки первого подъезда остаются без света после нескольких заявок.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-03",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-04",
+      "knmDue": "2027-01-03",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-03",
+          "dueAt": "2026-12-08",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-03",
+          "dueAt": "2026-12-08",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-03T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-03T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-04T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1109",
+      "buildingId": "b104",
+      "citizenId": "c109",
+      "category": "Водоснабжение",
+      "description": "По утрам отсутствует напор холодной воды на верхних этажах; требуется проверка насосного оборудования.",
+      "publicDescription": "По утрам отсутствует напор холодной воды на верхних этажах; требуется проверка насосного оборудования.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-30",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Насосное оборудование проверим до 2026-12-09, восстановим давление. Способ подтверждения результата пока не указан."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Работы запланированы, требуется контроль исполнения."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "caseId": "Д-1109"
+    },
+    {
+      "id": "ЖКХ-1110",
+      "buildingId": "b104",
+      "citizenId": "c110",
+      "category": "Водоснабжение",
+      "description": "На верхних этажах холодная вода едва течёт; особенно заметно утром.",
+      "publicDescription": "На верхних этажах холодная вода едва течёт; особенно заметно утром.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-03",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1111",
+      "buildingId": "b105",
+      "citizenId": "c111",
+      "category": "Канализация",
+      "description": "Из ревизии канализационного стояка в подвале выходит вода, появился устойчивый запах.",
+      "publicDescription": "Из ревизии канализационного стояка в подвале выходит вода, появился устойчивый запах.",
+      "source": "Горячая линия",
+      "createdAt": "2026-11-28",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-cen",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-cen",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-28T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1112",
+      "buildingId": "b105",
+      "citizenId": "c112",
+      "category": "Канализация",
+      "description": "В подвале сохраняется подтопление от канализации и сильный неприятный запах.",
+      "publicDescription": "В подвале сохраняется подтопление от канализации и сильный неприятный запах.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-cen",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-cen",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-cen",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-03T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1113",
+      "buildingId": "b106",
+      "citizenId": "c113",
+      "category": "Кровля",
+      "description": "После осадков вода стекает по стене лестничной клетки под выходом на крышу.",
+      "publicDescription": "После осадков вода стекает по стене лестничной клетки под выходом на крышу.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-29",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-mos",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-11-30",
+          "replyText": "Устранение протечки было обещано к указанному сроку; подтверждение выполнения не поступило."
+        },
+        "omsu": {
+          "orgId": "oms-mos",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Работы запланированы, требуется контроль исполнения."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-29T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "caseId": "Д-1113",
+      "seedHistoricalPromise": true
+    },
+    {
+      "id": "ЖКХ-1114",
+      "buildingId": "b106",
+      "citizenId": "c114",
+      "category": "Кровля",
+      "description": "Во время дождя намокает стена возле выхода на кровлю лестничной клетки.",
+      "publicDescription": "Во время дождя намокает стена возле выхода на кровлю лестничной клетки.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-03",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-mos",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-03T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1115",
+      "buildingId": "b107",
+      "citizenId": "c115",
+      "category": "Содержание дома",
+      "description": "На ступенях крыльца откололась плитка, образовался неровный край прохода.",
+      "publicDescription": "На ступенях крыльца откололась плитка, образовался неровный край прохода.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-02",
+      "stage": "ready",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-gur",
+          "sentAt": "2026-12-02",
+          "dueAt": "2026-12-07",
+          "response": "resolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Работы выполнены; результат зафиксирован в материалах."
+        },
+        "omsu": {
+          "orgId": "oms-gur",
+          "sentAt": "2026-12-02",
+          "dueAt": "2026-12-07",
+          "response": "resolved",
+          "replyAt": "2026-12-03",
+          "replyText": "Работы выполнены; результат зафиксирован в материалах."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-02T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-12-02T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-02T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-03T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-03T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": "reported_resolved",
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1116",
+      "buildingId": "b108",
+      "citizenId": "c116",
+      "category": "Уборка",
+      "description": "Контейнерная площадка завалена крупногабаритным мусором, проход к бакам затруднён.",
+      "publicDescription": "Контейнерная площадка завалена крупногабаритным мусором, проход к бакам затруднён.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-11-29",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-zel",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Мусор вывезем при первой возможности; дату сообщим дополнительно."
+        },
+        "omsu": {
+          "orgId": "oms-zel",
+          "sentAt": "2026-12-04",
+          "dueAt": "2026-12-09",
+          "response": "unresolved",
+          "replyAt": "2026-12-04",
+          "replyText": "Работы запланированы, требуется контроль исполнения."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-29T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-04T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-04T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "caseId": "Д-1116"
+    },
+    {
+      "id": "ЖКХ-1117",
+      "buildingId": "b109",
+      "citizenId": "c117",
+      "category": "Отопление",
+      "description": "Нагрев отопительных стояков нестабилен, температура в общем коридоре резко снижается ночью.",
+      "publicDescription": "Нагрев отопительных стояков нестабилен, температура в общем коридоре резко снижается ночью.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-26",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-svetg",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-svetg",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-26T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1118",
+      "buildingId": "b110",
+      "citizenId": "c118",
+      "category": "Водоснабжение",
+      "description": "В подвале обнаружено длительное подтекание на соединении общего трубопровода холодной воды.",
+      "publicDescription": "В подвале обнаружено длительное подтекание на соединении общего трубопровода холодной воды.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-11-23",
+      "stage": "prescribed",
+      "inspectorId": "i-nem",
+      "assignedAt": "2026-11-25",
+      "knmDue": "2026-12-25",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-nem",
+          "sentAt": "2026-11-23",
+          "dueAt": "2026-11-26",
+          "response": "unresolved",
+          "replyAt": "2026-11-24",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-nem",
+          "sentAt": "2026-11-23",
+          "dueAt": "2026-11-26",
+          "response": "unresolved",
+          "replyAt": "2026-11-24",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-23T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-11-23T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-23T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-24T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-11-24T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-11-25T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1119",
+      "buildingId": "b111",
+      "citizenId": "c119",
+      "category": "Лифт",
+      "description": "Кабина лифта останавливается ниже уровня площадки; перепад мешает безопасному выходу.",
+      "publicDescription": "Кабина лифта останавливается ниже уровня площадки; перепад мешает безопасному выходу.",
+      "source": "Горячая линия",
+      "createdAt": "2026-11-30",
+      "stage": "assigned",
+      "inspectorId": "i-balt",
+      "assignedAt": "2026-12-02",
+      "knmDue": "2027-01-01",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-balt",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "unresolved",
+          "replyAt": "2026-12-01",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-balt",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "unresolved",
+          "replyAt": "2026-12-01",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-30T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-01T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-01T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-02T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1120",
+      "buildingId": "b112",
+      "citizenId": "c120",
+      "category": "Электроснабжение",
+      "description": "В тамбуре общего входа несколько раз отключалось освещение; требуется диагностика проводки.",
+      "publicDescription": "В тамбуре общего входа несколько раз отключалось освещение; требуется диагностика проводки.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-02",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-gusev",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-gusev",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-02T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1121",
+      "buildingId": "b113",
+      "citizenId": "c121",
+      "category": "Кровля",
+      "description": "Вода с чердака попадает на лестничную площадку после оттепели.",
+      "publicDescription": "Вода с чердака попадает на лестничную площадку после оттепели.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-26",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-sog",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-sog",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-26T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1122",
+      "buildingId": "b114",
+      "citizenId": "c122",
+      "category": "Уборка",
+      "description": "После очистки двора вдоль подъезда остались ветки и мусор, проход к входу затруднён.",
+      "publicDescription": "После очистки двора вдоль подъезда остались ветки и мусор, проход к входу затруднён.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-02",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-chern",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-chern",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-02T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1123",
+      "buildingId": "b115",
+      "citizenId": "c123",
+      "category": "Содержание дома",
+      "description": "На общем входе не закрывается доводчик двери, в подъезде постоянно сквозняк.",
+      "publicDescription": "На общем входе не закрывается доводчик двери, в подъезде постоянно сквозняк.",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-03T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1124",
+      "buildingId": "b13",
+      "citizenId": "c124",
+      "category": "Отопление",
+      "description": "В дальнем подъезде по Северной, 30 периодически пропадает нагрев общих отопительных приборов.",
+      "publicDescription": "В дальнем подъезде по Северной, 30 периодически пропадает нагрев общих отопительных приборов.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-03T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1125",
+      "buildingId": "b2",
+      "citizenId": "c125",
+      "category": "Водоснабжение",
+      "description": "На верхних этажах дома по Северной, 18 вновь резко снизился напор холодной воды.",
+      "publicDescription": "На верхних этажах дома по Северной, 18 вновь резко снизился напор холодной воды.",
+      "source": "Госуслуги",
+      "createdAt": "2026-11-29",
+      "stage": "waiting",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-30",
+          "dueAt": "2026-12-03",
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-29T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-30T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1",
+      "seedOverdue": true
+    },
+    {
+      "id": "ЖКХ-1126",
+      "buildingId": "b4",
+      "citizenId": "c126",
+      "category": "Уборка",
+      "description": "На лестничных площадках дома на Парковой не убраны следы грязи и мусор уже несколько дней.",
+      "publicDescription": "На лестничных площадках дома на Парковой не убраны следы грязи и мусор уже несколько дней.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-12-01",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-cen",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-cen",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1127",
+      "buildingId": "b103",
+      "citizenId": "c127",
+      "category": "Содержание дома",
+      "description": "Сломан замок общего технического помещения, приложена фотография записки с контактами. Для связи: sample127@example.invalid.",
+      "publicDescription": "",
+      "source": "Горячая линия",
+      "createdAt": "2026-12-02",
+      "stage": "new",
+      "inspectorId": null,
+      "assignedAt": null,
+      "knmDue": null,
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": null,
+          "dueAt": null,
+          "response": "pending",
+          "replyAt": null,
+          "replyText": ""
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-02T09:10:00",
+          "text": "Обращение получено · Горячая линия"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "attachment-1127",
+          "name": "Учебная записка.png",
+          "type": "image/png",
+          "data": "data:image/png;base64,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",
+          "privacy": "internal_only"
+        }
+      ],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1128",
+      "buildingId": "b5",
+      "citizenId": "c128",
+      "category": "Лифт",
+      "description": "Лифт первого подъезда периодически не реагирует на вызов с площадки второго этажа.",
+      "publicDescription": "Лифт первого подъезда периодически не реагирует на вызов с площадки второго этажа.",
+      "source": "Электронная приёмная",
+      "createdAt": "2026-11-29",
+      "stage": "scheduled",
+      "inspectorId": "i-mos",
+      "assignedAt": "2026-12-01",
+      "knmDue": "2026-12-31",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-mos",
+          "sentAt": "2026-11-29",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-30",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-mos",
+          "sentAt": "2026-11-29",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-30",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-29T09:10:00",
+          "text": "Обращение получено · Электронная приёмная"
+        },
+        {
+          "at": "2026-11-29T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-29T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-30T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-11-30T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-01T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1129",
+      "buildingId": "b8",
+      "citizenId": "c129",
+      "category": "Отопление",
+      "description": "Радиаторы в общих коридорах остаются холодными после ранее заявленной регулировки стояков.",
+      "publicDescription": "Радиаторы в общих коридорах остаются холодными после ранее заявленной регулировки стояков.",
+      "source": "Госуслуги",
+      "createdAt": "2026-12-01",
+      "stage": "assigned",
+      "inspectorId": "i-nem",
+      "assignedAt": "2026-12-03",
+      "knmDue": "2027-01-02",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-nem",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-nem",
+          "sentAt": "2026-12-01",
+          "dueAt": "2026-12-04",
+          "response": "unresolved",
+          "replyAt": "2026-12-02",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-12-01T09:10:00",
+          "text": "Обращение получено · Госуслуги"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-12-01T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-12-02T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-12-03T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "ЖКХ-1130",
+      "buildingId": "b115",
+      "citizenId": "c130",
+      "category": "Электроснабжение",
+      "description": "Светильник общего входа не работает, проводка требует осмотра. Дата назначенной проверки уже наступила.",
+      "publicDescription": "Светильник общего входа не работает, проводка требует осмотра. Дата назначенной проверки уже наступила.",
+      "source": "ГИС ЖКХ",
+      "createdAt": "2026-11-28",
+      "stage": "scheduled",
+      "inspectorId": "i-len",
+      "assignedAt": "2026-11-30",
+      "knmDue": "2026-12-30",
+      "recipients": {
+        "uk": {
+          "orgId": "uk-len",
+          "sentAt": "2026-11-28",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-30",
+          "replyText": "Необходима проверка общего имущества."
+        },
+        "omsu": {
+          "orgId": "oms-len",
+          "sentAt": "2026-11-28",
+          "dueAt": "2026-12-02",
+          "response": "unresolved",
+          "replyAt": "2026-11-30",
+          "replyText": "Необходима проверка общего имущества."
+        }
+      },
+      "history": [
+        {
+          "at": "2026-11-28T09:10:00",
+          "text": "Обращение получено · ГИС ЖКХ"
+        },
+        {
+          "at": "2026-11-28T10:00:00",
+          "text": "Запрос направлен · УК"
+        },
+        {
+          "at": "2026-11-28T10:00:00",
+          "text": "Запрос направлен · ОМСУ"
+        },
+        {
+          "at": "2026-11-30T11:00:00",
+          "text": "Получен ответ УК"
+        },
+        {
+          "at": "2026-11-30T11:00:00",
+          "text": "Получен ответ ОМСУ"
+        },
+        {
+          "at": "2026-11-30T12:00:00",
+          "text": "Назначен территориальный инспектор"
+        }
+      ],
+      "attachments": [],
+      "outcome": null,
+      "notes": "",
+      "seedBatch": "expanded-60-v1"
     }
   ],
   "letters": [
@@ -3116,6 +5180,525 @@
       "body": "Просим проверить состояние общего имущества: ул. Северная, 24. Лифт не работает, требуется проверка оборудования. Просим направить ответ в течение 3 рабочих дней.",
       "attachments": [],
       "sentAt": "2026-12-03T10:00:00"
+    },
+    {
+      "id": "l-1101-uk",
+      "appealId": "ЖКХ-1101",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1101",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 36. После сильного дождя вода проникала через стык кровельных листов над вторым подъездом. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-10-21T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1101-omsu",
+      "appealId": "ЖКХ-1101",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1101",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 36. После сильного дождя вода проникала через стык кровельных листов над вторым подъездом. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-10-21T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1101-citizen",
+      "appealId": "ЖКХ-1101",
+      "to": "citizen101@example.invalid",
+      "type": "citizen",
+      "subject": "Ответ на ЖКХ-1101",
+      "body": "Устранение протечки подтверждено повторным осмотром.",
+      "attachments": [],
+      "sentAt": "2026-10-30T14:10:00",
+      "delivery": "registered_only",
+      "caseResult": "eliminated",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1102-uk",
+      "appealId": "ЖКХ-1102",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1102",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 36. После ремонта кровли над вторым подъездом снова появились мокрые пятна на потолке. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1102-omsu",
+      "appealId": "ЖКХ-1102",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1102",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 36. После ремонта кровли над вторым подъездом снова появились мокрые пятна на потолке. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1104-uk",
+      "appealId": "ЖКХ-1104",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1104",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 42. В первом подъезде двери лифта открываются и закрываются несколько раз, кабина не начинает движение. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1104-omsu",
+      "appealId": "ЖКХ-1104",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1104",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 42. В первом подъезде двери лифта открываются и закрываются несколько раз, кабина не начинает движение. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1105-uk",
+      "appealId": "ЖКХ-1105",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1105",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 42. Во втором подъезде лифт издаёт скрежет при движении между этажами; двери исправны. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1105-omsu",
+      "appealId": "ЖКХ-1105",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1105",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 42. Во втором подъезде лифт издаёт скрежет при движении между этажами; двери исправны. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1106-uk",
+      "appealId": "ЖКХ-1106",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1106",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 12. В третьем подъезде радиаторы остаются холодными, хотя подача тепла в соседний подъезд есть. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1106-omsu",
+      "appealId": "ЖКХ-1106",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1106",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 12. В третьем подъезде радиаторы остаются холодными, хотя подача тепла в соседний подъезд есть. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1107-uk",
+      "appealId": "ЖКХ-1107",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1107",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 11. В первом подъезде перестало работать освещение на лестницах и у входа. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1107-omsu",
+      "appealId": "ЖКХ-1107",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1107",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 11. В первом подъезде перестало работать освещение на лестницах и у входа. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1108-uk",
+      "appealId": "ЖКХ-1108",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1108",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 11. Лестничные площадки первого подъезда остаются без света после нескольких заявок. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-03T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1108-omsu",
+      "appealId": "ЖКХ-1108",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1108",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 11. Лестничные площадки первого подъезда остаются без света после нескольких заявок. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-03T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1109-uk",
+      "appealId": "ЖКХ-1109",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1109",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 15. По утрам отсутствует напор холодной воды на верхних этажах; требуется проверка насосного оборудования. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1109-omsu",
+      "appealId": "ЖКХ-1109",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1109",
+      "body": "Просим проверить состояние общего имущества: ул. Янтарная, 15. По утрам отсутствует напор холодной воды на верхних этажах; требуется проверка насосного оборудования. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1111-uk",
+      "appealId": "ЖКХ-1111",
+      "to": "uk.cen@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1111",
+      "body": "Просим проверить состояние общего имущества: ул. Парковая, 29. Из ревизии канализационного стояка в подвале выходит вода, появился устойчивый запах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1111-omsu",
+      "appealId": "ЖКХ-1111",
+      "to": "omsu.cen@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1111",
+      "body": "Просим проверить состояние общего имущества: ул. Парковая, 29. Из ревизии канализационного стояка в подвале выходит вода, появился устойчивый запах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1112-uk",
+      "appealId": "ЖКХ-1112",
+      "to": "uk.cen@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1112",
+      "body": "Просим проверить состояние общего имущества: ул. Парковая, 29. В подвале сохраняется подтопление от канализации и сильный неприятный запах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1112-omsu",
+      "appealId": "ЖКХ-1112",
+      "to": "omsu.cen@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1112",
+      "body": "Просим проверить состояние общего имущества: ул. Парковая, 29. В подвале сохраняется подтопление от канализации и сильный неприятный запах. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1113-uk",
+      "appealId": "ЖКХ-1113",
+      "to": "uk.mos@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1113",
+      "body": "Просим проверить состояние общего имущества: ул. Южная, 9. После осадков вода стекает по стене лестничной клетки под выходом на крышу. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1113-omsu",
+      "appealId": "ЖКХ-1113",
+      "to": "omsu.mos@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1113",
+      "body": "Просим проверить состояние общего имущества: ул. Южная, 9. После осадков вода стекает по стене лестничной клетки под выходом на крышу. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1115-uk",
+      "appealId": "ЖКХ-1115",
+      "to": "uk.gur@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1115",
+      "body": "Просим проверить состояние общего имущества: ул. Садовая, 12. На ступенях крыльца откололась плитка, образовался неровный край прохода. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-02T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1115-omsu",
+      "appealId": "ЖКХ-1115",
+      "to": "omsu.gur@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1115",
+      "body": "Просим проверить состояние общего имущества: ул. Садовая, 12. На ступенях крыльца откололась плитка, образовался неровный край прохода. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-02T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1116-uk",
+      "appealId": "ЖКХ-1116",
+      "to": "uk.zel@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1116",
+      "body": "Просим проверить состояние общего имущества: ул. Морская, 7. Контейнерная площадка завалена крупногабаритным мусором, проход к бакам затруднён. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1116-omsu",
+      "appealId": "ЖКХ-1116",
+      "to": "omsu.zel@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1116",
+      "body": "Просим проверить состояние общего имущества: ул. Морская, 7. Контейнерная площадка завалена крупногабаритным мусором, проход к бакам затруднён. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-04T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1117-uk",
+      "appealId": "ЖКХ-1117",
+      "to": "uk.svetg@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1117",
+      "body": "Просим проверить состояние общего имущества: ул. Курортная, 14. Нагрев отопительных стояков нестабилен, температура в общем коридоре резко снижается ночью. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1117-omsu",
+      "appealId": "ЖКХ-1117",
+      "to": "omsu.svetg@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1117",
+      "body": "Просим проверить состояние общего имущества: ул. Курортная, 14. Нагрев отопительных стояков нестабилен, температура в общем коридоре резко снижается ночью. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1118-uk",
+      "appealId": "ЖКХ-1118",
+      "to": "uk.nem@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1118",
+      "body": "Просим проверить состояние общего имущества: ул. Речная, 20. В подвале обнаружено длительное подтекание на соединении общего трубопровода холодной воды. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-23T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1118-omsu",
+      "appealId": "ЖКХ-1118",
+      "to": "omsu.nem@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1118",
+      "body": "Просим проверить состояние общего имущества: ул. Речная, 20. В подвале обнаружено длительное подтекание на соединении общего трубопровода холодной воды. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-23T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1119-uk",
+      "appealId": "ЖКХ-1119",
+      "to": "uk.balt@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1119",
+      "body": "Просим проверить состояние общего имущества: ул. Портовая, 6. Кабина лифта останавливается ниже уровня площадки; перепад мешает безопасному выходу. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1119-omsu",
+      "appealId": "ЖКХ-1119",
+      "to": "omsu.balt@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1119",
+      "body": "Просим проверить состояние общего имущества: ул. Портовая, 6. Кабина лифта останавливается ниже уровня площадки; перепад мешает безопасному выходу. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1121-uk",
+      "appealId": "ЖКХ-1121",
+      "to": "uk.sog@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1121",
+      "body": "Просим проверить состояние общего имущества: ул. Набережная, 8. Вода с чердака попадает на лестничную площадку после оттепели. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1121-omsu",
+      "appealId": "ЖКХ-1121",
+      "to": "omsu.sog@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1121",
+      "body": "Просим проверить состояние общего имущества: ул. Набережная, 8. Вода с чердака попадает на лестничную площадку после оттепели. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1123-uk",
+      "appealId": "ЖКХ-1123",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1123",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 48. На общем входе не закрывается доводчик двери, в подъезде постоянно сквозняк. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1123-omsu",
+      "appealId": "ЖКХ-1123",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1123",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 48. На общем входе не закрывается доводчик двери, в подъезде постоянно сквозняк. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1124-uk",
+      "appealId": "ЖКХ-1124",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1124",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 30. В дальнем подъезде по Северной, 30 периодически пропадает нагрев общих отопительных приборов. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1124-omsu",
+      "appealId": "ЖКХ-1124",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1124",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 30. В дальнем подъезде по Северной, 30 периодически пропадает нагрев общих отопительных приборов. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1125-uk",
+      "appealId": "ЖКХ-1125",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1125",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 18. На верхних этажах дома по Северной, 18 вновь резко снизился напор холодной воды. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1125-omsu",
+      "appealId": "ЖКХ-1125",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1125",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 18. На верхних этажах дома по Северной, 18 вновь резко снизился напор холодной воды. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-30T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1128-uk",
+      "appealId": "ЖКХ-1128",
+      "to": "uk.mos@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1128",
+      "body": "Просим проверить состояние общего имущества: ул. Южная, 5. Лифт первого подъезда периодически не реагирует на вызов с площадки второго этажа. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-29T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1128-omsu",
+      "appealId": "ЖКХ-1128",
+      "to": "omsu.mos@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1128",
+      "body": "Просим проверить состояние общего имущества: ул. Южная, 5. Лифт первого подъезда периодически не реагирует на вызов с площадки второго этажа. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-29T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1129-uk",
+      "appealId": "ЖКХ-1129",
+      "to": "uk.nem@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1129",
+      "body": "Просим проверить состояние общего имущества: ул. Речная, 10. Радиаторы в общих коридорах остаются холодными после ранее заявленной регулировки стояков. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1129-omsu",
+      "appealId": "ЖКХ-1129",
+      "to": "omsu.nem@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1129",
+      "body": "Просим проверить состояние общего имущества: ул. Речная, 10. Радиаторы в общих коридорах остаются холодными после ранее заявленной регулировки стояков. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-12-01T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1130-uk",
+      "appealId": "ЖКХ-1130",
+      "to": "uk.len@example.invalid",
+      "type": "uk",
+      "subject": "Запрос по обращению ЖКХ-1130",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 48. Светильник общего входа не работает, проводка требует осмотра. Дата назначенной проверки уже наступила. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-28T10:00:00",
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "l-1130-omsu",
+      "appealId": "ЖКХ-1130",
+      "to": "omsu.len@example.invalid",
+      "type": "omsu",
+      "subject": "Запрос по обращению ЖКХ-1130",
+      "body": "Просим проверить состояние общего имущества: ул. Северная, 48. Светильник общего входа не работает, проводка требует осмотра. Дата назначенной проверки уже наступила. Просим направить ответ в течение 3 рабочих дней.",
+      "attachments": [],
+      "sentAt": "2026-11-28T10:00:00",
+      "seedBatch": "expanded-60-v1"
     }
   ],
   "visits": [
@@ -3162,6 +5745,49 @@
       "kind": "repeat",
       "status": "done",
       "result": "not_eliminated"
+    },
+    {
+      "id": "v-1118",
+      "appealId": "ЖКХ-1118",
+      "inspectorId": "i-nem",
+      "date": "2026-11-29",
+      "time": "09:00",
+      "duration": 90,
+      "kind": "initial",
+      "status": "done",
+      "result": "violation",
+      "confirmed": true,
+      "aiPlanned": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "v-1128",
+      "appealId": "ЖКХ-1128",
+      "inspectorId": "i-mos",
+      "date": "2026-12-08",
+      "time": "11:30",
+      "duration": 90,
+      "kind": "initial",
+      "status": "planned",
+      "result": null,
+      "confirmed": true,
+      "aiPlanned": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "v-1130",
+      "appealId": "ЖКХ-1130",
+      "inspectorId": "i-len",
+      "date": "2026-12-04",
+      "time": "09:00",
+      "duration": 90,
+      "kind": "initial",
+      "status": "planned",
+      "result": null,
+      "confirmed": true,
+      "aiPlanned": false,
+      "seedBatch": "expanded-60-v1",
+      "seedReportVisit": true
     }
   ],
   "prescriptions": [
@@ -3182,6 +5808,16 @@
       "text": "Устранить выявленное нарушение и предоставить подтверждение.",
       "attachments": [],
       "status": "not_eliminated"
+    },
+    {
+      "id": "p-1118",
+      "appealId": "ЖКХ-1118",
+      "issuedAt": "2026-11-29",
+      "dueAt": "2026-12-08",
+      "text": "Устранить подтекание соединения трубопровода и предоставить подтверждение герметичности.",
+      "attachments": [],
+      "status": "issued",
+      "seedBatch": "expanded-60-v1"
     }
   ],
   "notifications": [
@@ -3256,6 +5892,200 @@
       "text": "Назначено новое обращение на проверку.",
       "at": "2026-12-04T10:00:00",
       "read": false
+    },
+    {
+      "id": "n-expanded-1102",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1102",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1104",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1104",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1106",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1106",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1107",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1107",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1111",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1111",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1117",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1117",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1121",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1121",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "n-expanded-1125",
+      "recipient": "admin",
+      "appealId": "ЖКХ-1125",
+      "text": "Срок ответа организации истёк; требуется проверка.",
+      "at": "2026-12-05T09:00:00",
+      "read": false,
+      "seedBatch": "expanded-60-v1"
     }
-  ]
+  ],
+  "cases": [
+    {
+      "id": "Д-1109",
+      "appealIds": [
+        "ЖКХ-1109"
+      ],
+      "buildingId": "b104",
+      "category": "Водоснабжение",
+      "createdAt": "2026-11-30",
+      "stage": "waiting",
+      "inspectorId": null,
+      "knmDue": null,
+      "history": [
+        {
+          "at": "2026-12-04T12:00:00",
+          "text": "Входящий ответ УК связан с делом",
+          "actor": "Система"
+        }
+      ],
+      "reason": "Самостоятельное обращение",
+      "mergeHistory": [],
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "Д-1113",
+      "appealIds": [
+        "ЖКХ-1113"
+      ],
+      "buildingId": "b106",
+      "category": "Кровля",
+      "createdAt": "2026-11-29",
+      "stage": "waiting",
+      "inspectorId": null,
+      "knmDue": null,
+      "history": [
+        {
+          "at": "2026-12-04T12:00:00",
+          "text": "Входящий ответ УК связан с делом",
+          "actor": "Система"
+        }
+      ],
+      "reason": "Самостоятельное обращение",
+      "mergeHistory": [],
+      "seedBatch": "expanded-60-v1"
+    },
+    {
+      "id": "Д-1116",
+      "appealIds": [
+        "ЖКХ-1116"
+      ],
+      "buildingId": "b108",
+      "category": "Уборка",
+      "createdAt": "2026-11-29",
+      "stage": "waiting",
+      "inspectorId": null,
+      "knmDue": null,
+      "history": [
+        {
+          "at": "2026-12-04T12:00:00",
+          "text": "Входящий ответ УК связан с делом",
+          "actor": "Система"
+        }
+      ],
+      "reason": "Самостоятельное обращение",
+      "mergeHistory": [],
+      "seedBatch": "expanded-60-v1"
+    }
+  ],
+  "incoming": [
+    {
+      "id": "in-1109",
+      "caseId": "Д-1109",
+      "organization": "uk",
+      "text": "Насосное оборудование проверим до 2026-12-09, восстановим давление. Способ подтверждения результата пока не указан.",
+      "subject": "Ответ на Д-1109",
+      "at": "2026-12-04T12:00:00",
+      "state": "queued",
+      "seedBatch": "expanded-60-v1",
+      "seedPromiseOffset": 3
+    },
+    {
+      "id": "in-1113",
+      "caseId": "Д-1113",
+      "organization": "uk",
+      "text": "Устранение протечки было обещано к указанному сроку; подтверждение выполнения не поступило.",
+      "subject": "Ответ на Д-1113",
+      "at": "2026-11-30T12:00:00",
+      "state": "analyzed",
+      "seedBatch": "expanded-60-v1",
+      "summary": "Устранить протечку",
+      "unanswered": "Нет подтверждения результата",
+      "proposedDue": "2026-12-03",
+      "reportedCompleted": false,
+      "seedHistoricalPromise": true
+    },
+    {
+      "id": "in-1116",
+      "caseId": "Д-1116",
+      "organization": "uk",
+      "text": "Мусор вывезем при первой возможности; дату сообщим дополнительно.",
+      "subject": "Ответ на Д-1116",
+      "at": "2026-12-04T12:00:00",
+      "state": "queued",
+      "seedBatch": "expanded-60-v1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "control-1113",
+      "caseId": "Д-1113",
+      "incomingId": "in-1113",
+      "organization": "uk",
+      "action": "Устранить протечку и предоставить подтверждение",
+      "dueAt": "2026-12-03",
+      "status": "open",
+      "seedExpiredControl": true,
+      "seedBatch": "expanded-60-v1"
+    }
+  ],
+  "matches": [],
+  "reports": [],
+  "unlinked": []
 }

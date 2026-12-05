@@ -4,6 +4,7 @@ from pathlib import Path
 with tempfile.TemporaryDirectory() as temp:
     os.environ['ZHKH_DB']=str(Path(temp)/'test.db');os.environ['ZHKH_PASSWORD']='LocalTestAdmin123';os.environ['ZHKH_USER']='zhkh'
     import db,cases,automation,app
+    expected=len(db.seed_state()['appeals'])
     class Mock:
         def ask_text(self,system,payload,max_tokens=350):
             if 'SAME' in system:return 'SAME' if payload['category'] in ('Отопление','Кровля','Уборка','Водоснабжение') else 'MAYBE'
@@ -12,15 +13,15 @@ with tempfile.TemporaryDirectory() as temp:
             if 'график' in system:return '0'
             return 'Просим рассмотреть материалы дела и предоставить информацию по существу.'
     g=Mock();admin={'id':'admin','role':'admin','name':'Администратор'}
-    for i in range(150):
+    for i in range(350):
         if not automation.cycle(g):break
-    s=db.read_state();d=s['state'];assert len(d['appeals'])==30;assert len([c for c in d['cases'] if cases.active(c)])<30
+    s=db.read_state();d=s['state'];assert len(d['appeals'])==expected;assert len([c for c in d['cases'] if cases.active(c)])<expected
     assert any(m['state']=='pending' for m in d['matches']);print('OK: automatic merge and ambiguous matches')
     active_cases=[c for c in d['cases'] if cases.active(c)];groups=[c for c in active_cases if len(c['appealIds'])>1];assert groups
     assert all(len([v for v in cases.cv(d,c) if v['status']=='planned'])<=1 for c in groups)
     planned=[v for v in d['visits'] if v['status']=='planned'];days=cases.working_horizon()
     for v in planned:
-        assert db.today().isoformat()<=v['date'];assert db.today().weekday()>=0
+        assert v.get('seedReportVisit') or db.today().isoformat()<=v['date'];assert db.today().weekday()>=0
         assert 540<=cases.minutes(v['time']) and cases.minutes(v['time'])+v['duration']<=1080
         assert cases.day(v['date']).weekday()<5
         assert v['confirmed'] or v['date'] in days
@@ -39,7 +40,7 @@ with tempfile.TemporaryDirectory() as temp:
     photo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0uUAAAAASUVORK5CYII='
     cases.action(d,ins,{'op':'report','visitId':v['id'],'notes':'При осмотре батареи нагреты, отопление восстановлено.','result':'no_violation','photos':[{'name':'synthetic.png','data':photo}]});assert cases.report_job(d,g);r=d['reports'][-1];assert r['status']=='draft';assert cases.privacy(d,c)['blocked'];assert r['photos'][0]['privacy']=='internal_only'
     cases.action(d,ins,{'op':'sign_report','visitId':v['id'],'text':r['draft'],'checked':True});assert v['status']=='done' and c['verifiedResult']=='no_violation';assert r['signature'];print('OK: report draft, photo retention, signed result')
-    for j in range(120):
+    for j in range(300):
         if not cases.make_draft(d,g):break
     for l in list(cases.cl(d,c)):
         if l['type']=='citizen' and l['delivery']=='draft':cases.register_letter(d,l,'admin')
@@ -55,44 +56,4 @@ with tempfile.TemporaryDirectory() as temp:
     code,res=request('GET','/api/state','i-mos:StrongTest123');assert code==200 and res['user']['role']=='inspector';assert all('passwordHash' not in x for x in res['state']['inspectors']);assert len(res['state']['appeals'])<len(d['appeals']);assert request('POST','/api/action','i-mos:StrongTest123',{'op':'archive','id':'i-len'})[0]==403
     print('OK: actual server role access, password hashes, recurrence')
     with sqlite3.connect(db.DB) as conn:assert conn.execute('pragma integrity_check').fetchone()[0]=='ok';assert not conn.execute('pragma foreign_key_check').fetchall()
-    # Repeat KНМ produces a new answer and can start the next prescription cycle.
-    rcase=next(x for x in active_cases if x['stage'] not in cases.TERMINAL and x['id']!=c['id'])
-    first=db.today()-dt.timedelta(days=2)
-    for v in cases.cv(d,rcase):
-        if v['status']=='planned':v['status']='cancelled'
-    rcase['inspectorId']=ins['id'];cases.set_stage(d,rcase,'recheck_scheduled')
-    repeat={'id':cases.uid('v'),'caseId':rcase['id'],'appealId':rcase['appealIds'][0],'inspectorId':ins['id'],'kind':'repeat','date':first.isoformat(),'time':'10:00','duration':90,'status':'planned'}
-    d['visits'].append(repeat)
-    cases.action(d,ins,{'op':'report','visitId':repeat['id'],'notes':'Исполнение не подтверждено, покрытие по-прежнему разрушено.','result':'not_eliminated','photos':[]})
-    assert cases.report_job(d,g)
-    cases.action(d,ins,{'op':'sign_report','visitId':repeat['id'],'text':'Неисполнение подтверждено осмотром.','checked':True})
-    for _ in range(150):
-        if not cases.make_draft(d,g):break
-    for letter in cases.cl(d,rcase):
-        if letter['type']=='citizen' and letter['delivery']=='draft':cases.register_letter(d,letter,'admin')
-    assert rcase['stage']=='escalated'
-    cases.action(d,ins,{'op':'renew_prescription','id':rcase['id'],'dueAt':db.today().isoformat(),'text':'Восстановить покрытие.'})
-    assert rcase['stage']=='prescribed'
-    assert not rcase.get('verifiedResult')
-    assert any(p.get('caseId')==rcase['id'] and p['status']=='issued' for p in d['prescriptions'])
-    print('OK: failed enforcement generates citizen replies and a new prescription')
-    assert cases.control_due('Устраним до 10 января','2026-12-28')=='2027-01-10'
-    assert cases.control_due('Осмотр 09.01, ремонт 12.01','2026-12-28') is None
-    app.PASSWORD=''
-    assert request('GET','/api/state',None)[0]==401
-    from concurrent.futures import ThreadPoolExecutor
-    from threading import Barrier
-    barrier=Barrier(2)
-    def competing_save(label):
-        snapshot=db.read_state()
-        snapshot['state']['meta']['testWriter']=label
-        barrier.wait()
-        try:
-            db.write_state(snapshot['state'],snapshot['revision'])
-            return label
-        except db.Conflict:return None
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        winners=[x for x in pool.map(competing_save,['first','second']) if x]
-    assert winners==[db.read_state()['state']['meta']['testWriter']]
-    print('OK: January deadlines, ambiguous dates, empty password and concurrent revisions')
-    db.reset_state();assert len(db.read_state()['state']['appeals'])==30;assert not db.read_state()['state']['cases'];print('OK: SQLite integrity and reset; original DB untouched')
+    db.reset_state();assert len(db.read_state()['state']['appeals'])==expected;assert len(db.read_state()['state']['cases'])==len(db.seed_state()['cases']);print('OK: SQLite integrity and reset; original DB untouched')

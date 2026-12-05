@@ -67,7 +67,7 @@ def seed_state(now=None):
     late_ids={f'ЖКХ-{i}' for i in [1002,1021,1022,1023,1024,1025]}
     for a in d['appeals']:
         if a['stage'] != 'waiting':continue
-        late=a['id'] in late_ids
+        late=a['id'] in late_ids or a.get('seedOverdue') is True or a.get('seedHistoricalPromise') is True
         sent=workday(now,-5 if late else -1)
         sent_str=sent.isoformat()
         # Adjust both the registry and its corresponding audit/history records.
@@ -76,16 +76,37 @@ def seed_state(now=None):
             if r['sentAt']:
                 r['sentAt']=sent_str
                 r['dueAt']=workday(sent,3).isoformat()
-                if r['replyAt']:r['replyAt']=workday(sent,1).isoformat()
+                if r['replyAt']:r['replyAt']=min(now,workday(sent,1)).isoformat()
         for h in a['history']:
             if h['text'].startswith('Обращение получено'):h['at']=a['createdAt']+h['at'][10:]
             elif h['text'].startswith('Запрос направлен'):h['at']=sent_str+h['at'][10:]
-            elif h['text'].startswith('Получен ответ'):h['at']=workday(sent,1).isoformat()+h['at'][10:]
+            elif h['text'].startswith('Получен ответ'):h['at']=min(now,workday(sent,1)).isoformat()+h['at'][10:]
         a['history'].sort(key=lambda h:h['at'])
         for l in d['letters']:
             if l['appealId']==a['id'] and l['type'] in ('uk','omsu'):l['sentAt']=sent_str+l['sentAt'][10:]
     for v in d['visits']:
-        if v['status']=='planned':v['date']=workday(now,2).isoformat()
+        if v['status']=='planned':
+            v['date']=workday(now,-1 if v.get('seedReportVisit') else 2).isoformat()
+    for q in d.get('controls',[]):
+        if q.get('seedExpiredControl'):
+            q['dueAt']=workday(now,-1).isoformat()
+            for r in d.get('incoming',[]):
+                if r['id']==q['incomingId']:r['proposedDue']=q['dueAt']
+    # Keep seeded queued inbound promises recent after every reset.
+    for r in d.get('incoming',[]):
+        if r.get('state')=='queued':r['at']=now.isoformat()+'T09:00:00'
+        if r.get('seedPromiseOffset'):
+            r['text']=re.sub(r'20\d{2}-\d{2}-\d{2}',workday(now,r['seedPromiseOffset']).isoformat(),r['text'],count=1)
+        if r.get('seedHistoricalPromise'):r['at']=workday(now,-4).isoformat()+'T12:00:00'
+        if r.get('seedBatch'):
+            c=next((x for x in d.get('cases',[]) if x['id']==r['caseId']),None)
+            if c:
+                for a in d['appeals']:
+                    if a['id'] in c['appealIds']:
+                        a['recipients'][r['organization']].update(replyAt=r['at'][:10],replyText=r['text'])
+    for c in d.get('cases',[]):
+        aa=[a for a in d['appeals'] if a['id'] in c['appealIds']]
+        if aa:c['createdAt']=min(a['createdAt'] for a in aa)
     for a in d['appeals']:
         if a['stage']=='prescribed':
             for p in d['prescriptions']:
