@@ -21,6 +21,12 @@ TABLES = {
     'visits': {'appeal_id': ('appealId', 'appeals'), 'inspector_id': ('inspectorId', 'inspectors')},
     'prescriptions': {'appeal_id': ('appealId', 'appeals')},
     'notifications': {'appeal_id': ('appealId', 'appeals')},
+    'cases': {'building_id': ('buildingId', 'buildings')},
+    'matches': {},
+    'reports': {'case_id': ('caseId', 'cases')},
+    'incoming': {'case_id': ('caseId', 'cases')},
+    'controls': {'case_id': ('caseId', 'cases')},
+    'unlinked': {},
 }
 STAGES = {'new','waiting','needs_inspection','assigned','scheduled','prescribed','recheck_scheduled','ready','closed','escalated'}
 class Conflict(Exception):
@@ -57,6 +63,7 @@ def seed_state(now=None):
         return v
     d=shift(d)
     d['meta']['seedDate']=now.isoformat()
+    for t in TABLES:d.setdefault(t,[])
     late_ids={f'ЖКХ-{i}' for i in [1002,1021,1022,1023,1024,1025]}
     for a in d['appeals']:
         if a['stage'] != 'waiting':continue
@@ -116,7 +123,7 @@ def validate(d):
     if not isinstance(d,dict) or d.get('version')!=1 or not isinstance(d.get('meta'),dict):raise ValueError('Некорректная структура состояния')
     ids={}
     for t in TABLES:
-        rows=d.get(t)
+        rows=d.get(t, [])
         if not isinstance(rows,list) or len(rows)>20000:raise ValueError('Некорректная таблица: '+t)
         seen=set()
         for row in rows:
@@ -124,7 +131,7 @@ def validate(d):
             seen.add(row['id'])
         ids[t]=seen
     for t,refs in TABLES.items():
-        for row in d[t]:
+        for row in d.get(t,[]):
             for _,(key,parent) in refs.items():
                 if parent and row.get(key) not in ids[parent] and not (t=='appeals' and key=='inspectorId' and row.get(key) is None):raise ValueError('Нарушена связь: '+t+'.'+key)
     if not all(d[t] for t in ('territories','inspectors','buildings')):raise ValueError('Пустой справочник')
@@ -140,7 +147,7 @@ def replace(c,d,rev):
     for t in reversed(TABLES):c.execute(f'DELETE FROM {t}')
     for t,refs in TABLES.items():
         cols=['id','position','payload',*refs]
-        c.executemany(f'INSERT INTO {t} ({",".join(cols)}) VALUES ({",".join("?" for _ in cols)})',[(r['id'],i,dump(r),*(r.get(key) for key,parent in refs.values())) for i,r in enumerate(d[t])])
+        c.executemany(f'INSERT INTO {t} ({",".join(cols)}) VALUES ({",".join("?" for _ in cols)})',[(r['id'],i,dump(r),*(r.get(key) for key,parent in refs.values())) for i,r in enumerate(d.get(t,[]))])
     c.execute('INSERT INTO state_meta (id,revision,payload) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,payload=excluded.payload',(rev,dump({'version':d['version'],'meta':d['meta']})))
 
 def read_state():
