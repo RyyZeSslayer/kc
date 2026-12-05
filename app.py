@@ -7,6 +7,8 @@ import os
 import sqlite3
 from wsgiref.simple_server import make_server
 from db import ROOT, Conflict, dump, initialize, read_state, write_state
+from mail_delivery import DeliveryError, deliver, smtp_configured
+from mail_worker import pop_configured, resolve_draft
 
 initialize()
 INDEX=(ROOT/'static'/'index.html').read_bytes()
@@ -33,17 +35,23 @@ def application(environ,start_response):
         if path=='/api/health' and method=='GET':return respond(start_response,'200 OK',{'status':'ok'})
         if not authorized(environ):return respond(start_response,'401 Unauthorized',{'error':'Требуется вход'},extra=[('WWW-Authenticate','Basic realm="Smart ZHKH"')])
         if path=='/' and method=='GET':return respond(start_response,'200 OK',INDEX,'text/html; charset=utf-8')
-        if path=='/api/state' and method=='GET':return respond(start_response,'200 OK',read_state())
-        if path=='/api/state' and method=='PUT':
+        if path=='/api/state' and method=='GET':
+            return respond(start_response,'200 OK',{**read_state(),'mail':{'smtp':smtp_configured(),'pop':pop_configured()}})
+        if (path, method) in {('/api/state','PUT'),('/api/mail/send','POST'),('/api/mail/resolve','POST')}:
             if environ.get('HTTP_X_ZHKH_REQUEST')!='1' or environ.get('CONTENT_TYPE','').split(';')[0]!='application/json':return respond(start_response,'403 Forbidden',{'error':'Запрос отклонён'})
             try:length=int(environ.get('CONTENT_LENGTH') or '0')
             except ValueError:length=0
             if not 0<length<=MAX_BODY:return respond(start_response,'413 Payload Too Large',{'error':'Размер базы превышает 24 МБ либо запрос пуст'})
             data=json.loads(environ['wsgi.input'].read(length))
             if not isinstance(data,dict):raise ValueError('Некорректный запрос')
+            if path=='/api/mail/send':
+                return respond(start_response,'200 OK',deliver(data))
+            if path=='/api/mail/resolve':
+                return respond(start_response,'200 OK',resolve_draft(data))
             rev=write_state(data.get('state'),data.get('revision'))
             return respond(start_response,'200 OK',{'revision':rev})
         return respond(start_response,'404 Not Found',{'error':'Страница не найдена'})
+    except DeliveryError as exc:return respond(start_response,'502 Bad Gateway',{'error':str(exc)})
     except Conflict as exc:return respond(start_response,'409 Conflict',{'error':str(exc)})
     except (ValueError,KeyError,TypeError,sqlite3.IntegrityError) as exc:return respond(start_response,'400 Bad Request',{'error':'Некорректные данные: '+str(exc)})
     except Exception:
