@@ -765,8 +765,96 @@ function newAppeal(){let opts=db.buildings.map(b=>[b.id,`${territory(b.territory
 function mailTemplate(a,key,opts={}){let c=citizen(a),p=opts.draft||presc(a);if(key==='uk'||key==='omsu'){return {to:org(a.recipients[key].orgId)?.email,subject:`Запрос по обращению ${a.id} · ${a.category}`,body:`Здравствуйте!\n\nВ МРК поступило обращение о состоянии общего имущества по адресу: ${addr(a)}.\nКатегория: ${a.category}.\nСуть обращения: ${sanitize(a.publicDescription||a.description,c)}\n\nПросим проверить указанную проблему, сообщить о результатах и принятых мерах в течение 3 рабочих дней.\n\nС уважением, МРК.`}}if(key==='notice'){let v=db.visits.find(v=>v.appealId===a.id&&v.kind==='initial'&&v.status==='planned');return {to:c?.email,subject:`Уведомление о КНМ · ${a.id}`,body:`Здравствуйте, ${c?.name}!\n\nПо вашему обращению ${a.id} по адресу ${addr(a)} запланировано контрольно-надзорное мероприятие ${longDate(v?.date)} в ${v?.time||'—'}. Срок проведения первого КНМ — до ${longDate(a.knmDue)}.\n\nПо результатам проверки вам будет направлен ответ.\nС уважением, МРК.`}}if(key==='prescription'){return {to:org(a.recipients.uk.orgId)?.email,subject:`Предписание по обращению ${a.id}`,body:`Здравствуйте!\n\nВ результате проверки общего имущества по адресу ${addr(a)} выявлено нарушение: ${sanitize(p?.text||a.category,c)}. Просим устранить нарушение в срок до ${longDate(p?.dueAt)} и предоставить сведения об исполнении.\n\nПредписание прилагается.\nС уважением, МРК.`}}let result=({reported_resolved:'УК и ОМСУ сообщили, что указанная проблема устранена.',no_violation:'По результатам контрольно-надзорного мероприятия нарушения не выявлены.',eliminated:'По результатам повторного выезда установлено, что нарушение устранено.'})[a.outcome]||'По вашему обращению проведена проверка.';return {to:c?.email,subject:`Ответ на обращение ${a.id}`,body:`Здравствуйте, ${c?.name}!\n\nВаше обращение ${a.id} о проблеме «${a.category}» по адресу ${addr(a)} рассмотрено.\n\n${result}\n\nБлагодарим за обращение.\nС уважением, МРК.`}}
 function saveLetter(a,key,mail,attachments=[]){db.letters.unshift({id:uid('l'),appealId:a.id,to:mail.to,type:key,subject:mail.subject,body:mail.body,attachments,sentAt:now()});hist(a,`Письмо зарегистрировано · ${typeName(key)}`)}
 function updateFromReplies(a){if(a.commonCaseId)return;if(!['new','waiting','needs_inspection'].includes(a.stage))return;let rr=Object.values(a.recipients);if(rr.some(r=>r.response==='unresolved')){if(a.stage!=='needs_inspection')notify('admin',a,'Организация сообщила, что проблема не устранена. Требуется проверка.');a.stage='needs_inspection'}else if(rr.every(r=>r.sentAt&&r.response==='resolved')){if(a.stage!=='ready')notify('admin',a,'УК и ОМСУ сообщили об устранении. Подготовьте ответ жителю.');a.stage='ready';a.outcome='reported_resolved'}else if(rr.every(r=>r.sentAt)){a.stage='waiting'}else a.stage='new'}
-function confirmPrivacy(mail,c){if(sanitize(mail.body,c)!==mail.body.trim()||sanitize(mail.subject,c)!==mail.subject.trim())throw Error('В тексте или теме обнаружены возможные персональные данные. Удалите их перед отправкой.');}
-function compose(a,key,opts={}){const draft=key==='citizen'?a.residentDraft:null;let m=draft||mailTemplate(a,key,opts),external=['uk','omsu','prescription'].includes(key);let subject=m.subject,body=m.body;if(external){subject=sanitize(subject,citizen(a));body=sanitize(body,citizen(a))}modal(`Письмо · ${typeName(key)}`,`<div class="callout"><strong>${ico(external?'shield':'mail')} ${external?'Обезличенный шаблон':'Шаблон ответа'}</strong>${external?'Исходные данные заявителя и его вложения не передаются автоматически. Проверьте текст и добавляйте только обезличенные вложения.':'Проверьте текст перед отправкой. Письмо будет сохранено в журнале, не отправлено на реальную почту.'}</div>${draft?'<details><summary>Подтверждённый отчёт инспектора</summary><p style="white-space:pre-wrap">'+esc(visit(draft.reportId)?.report?.text)+'</p></details>':''}${field('Получатель','to',m.to,'email','required')}${field('Тема','subject',subject,'text','required')}${textfield('Текст письма','body',body,10,'required')}${fileInput()}${external?'<label class="form-check"><input name="privacy" type="checkbox" required>Подтверждаю, что текст, тема, получатель и все выбранные вложения не раскрывают персональные данные заявителя.</label>':''}`,'Отправить в журнал',async(fd,form)=>{let mail={to:String(fd.get('to')).trim(),subject:String(fd.get('subject')).trim(),body:String(fd.get('body')).trim()};if(!mail.subject||!mail.body)throw Error('Заполните тему и текст.');if(external){confirmPrivacy(mail,citizen(a));if(mail.to.toLowerCase()===citizen(a)?.email?.toLowerCase())throw Error('Получатель не может быть email заявителя для этого письма.')}let files=await collectFiles(form);if(key==='prescription'&&!files.length&&!opts.attachments?.length)throw Error('Прикрепите файл предписания.');let attachments=[...(opts.attachments||[]),...files];saveLetter(a,key,mail,attachments);if(key==='uk'||key==='omsu'){let r=a.recipients[key];r.sentAt=today();r.dueAt=workDays(today(),3);r.response='pending';a.overdueNotified=false;updateFromReplies(a)}else if(key==='citizen'){if(draft){db.letters[0].reportId=draft.reportId;delete a.residentDraft}if(!draft||a.stage==='ready'){a.stage='closed';hist(a,'Обращение закрыто')}else hist(a,'Жителю зарегистрирован ответ по результату выезда')}else if(key==='notice'){let v=visit(opts.visit)||db.visits.find(v=>v.appealId===a.id&&v.kind==='initial'&&v.status==='planned');if(v)v.noticeSentAt=now()}else if(key==='prescription'){let p=opts.draft||presc(a);if(opts.draft)db.prescriptions.push(p);p.attachments=attachments;p.status='issued';a.notes=opts.notes||'';a.stage='prescribed';let v=visit(opts.visit);if(v){if(v.reportDraft){v.report=v.reportDraft;delete v.reportDraft}v.status='done';v.result='violation'}a.outcome='violation';hist(a,'Предписание выдано, срок до '+fmt(p.dueAt,true));notify('admin',a,'Выявлено нарушение. Инспектор выдал предписание.')}closeModal();commit('Письмо сохранено в журнале. Реальная отправка отключена.');if(opts.next){compose(a,opts.next)}},{icon:'send'})}
+function privacyRisks(value){
+  const text=String(value).normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/g,'').trim();
+  const risks=new Set();
+  if(sanitize(text,null)!==text)risks.add('контакты, квартира или реквизиты документа');
+  const normal=s=>s.toLowerCase().replaceAll('ё','е');
+  const words=new Set(normal(text).match(/[а-яa-z-]+/g)||[]);
+  for(const c of db.citizens){
+    if(normal(c.name||'').split(/\s+/).some(w=>w.length>2&&words.has(w)))risks.add('имя или фамилия жителя');
+    if(c.email&&normal(text).includes(normal(c.email)))risks.add('адрес электронной почты жителя');
+  }
+  if(/@[\w.]{2,}|[\w.%+-]+\s*@\s*[\w.-]+\s*\.\s*[a-zа-я]{2,}/iu.test(text))risks.add('контакт для связи');
+  if(/(?:\+\d|\b[78])(?:[ ().-]*\d){9,14}(?!\d)|\d{3}-\d{3}-\d{3}\s*\d{2}|\d{2}\s?\d{2}\s+\d{6}/u.test(text))risks.add('номер телефона или документа');
+  if(/[А-ЯЁ][а-яё-]+\s+[А-ЯЁ]\s*\.\s*[А-ЯЁ]\s*\.|[А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+(?:вич|вна)/u.test(text))risks.add('возможное ФИО');
+  return [...risks];
+}
+async function inspectExternalFiles(files){
+  const prepared=[],previews=[];
+  for(const [index,f] of files.entries()){
+    const n=index+1;
+    const prefix='Вложение '+n+' ('+f.name+'): ';
+    if(!/^data:[^,]*;base64,/i.test(f.data||''))throw Error(prefix+'не удалось прочитать файл. Замените вложение.');
+    const encoded=f.data.slice(f.data.indexOf(',')+1);
+    const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    if(/\.txt$/i.test(f.name)){
+      let text;
+      try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{throw Error(prefix+'сохраните текст в UTF-8.')}
+      if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text))throw Error(prefix+'содержит двоичные данные. Приложите обычный текст.');
+      const risks=privacyRisks(text);
+      if(risks.length)throw Error(prefix+risks.join(', ')+'. Исправьте текст и выберите файл заново.');
+      prepared.push({...f,name:'Документ-'+n+'.txt',type:'text/plain',data:'data:text/plain;base64,'+encoded});
+      previews.push('<pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto">'+esc(text)+'</pre>');
+    }else{
+      const jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+      const png=[137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v);
+      if(!jpeg&&!png)throw Error(prefix+'содержимое и скрытые данные этого формата нельзя проверить локально. Приложите проверяемую копию в TXT, JPEG или PNG.');
+      const img=new Image();
+      img.src='data:image/'+(jpeg?'jpeg':'png')+';base64,'+encoded;
+      try{await img.decode()}catch{throw Error(prefix+'изображение повреждено.');}
+      if(img.width*img.height>24000000)throw Error(prefix+'уменьшите размер изображения.');
+      const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,img.width,img.height);ctx.drawImage(img,0,0);
+      const data=canvas.toDataURL('image/jpeg',0.9);
+      prepared.push({id:f.id,name:'Фото-'+n+'.jpg',type:'image/jpeg',size:Math.ceil(data.split(',')[1].length*.75),data});
+      previews.push('<img alt="Фото для проверки" style="max-width:100%;height:auto" src="'+data+'"><p>Увеличьте фото при необходимости. Проверьте лица, подписи, документы, номера квартир и текст на экранах.</p>');
+    }
+  }
+  if(prepared.reduce((sum,f)=>sum+f.size,0)>750000)throw Error('После обработки вложения превышают 750 КБ. Уменьшите фотографии.');
+  return {prepared,previews};
+}
+function externalReview(form,mail,bundle){
+  const area=form.querySelector('[data-privacy-review]');
+  area.innerHTML='<h3>Проверка перед регистрацией</h3><p>'+esc(mail.to)+' · '+esc(mail.subject)+'</p><p style="white-space:pre-wrap">'+esc(mail.body)+'</p>'+
+    '<label><input type="checkbox" required> Проверены адресат, тема и текст, включая сведения, по которым можно узнать жителя.</label>'+
+    bundle.previews.map((view,i)=>'<section><h4>'+esc(bundle.prepared[i].name)+'</h4>'+view+
+      '<label><input type="checkbox" required> Содержимое этого вложения проверено и обезличено.</label></section>').join('');
+  form.querySelector('#modal-submit').textContent='Зарегистрировать проверенное письмо';
+  area.scrollIntoView({block:'nearest'});
+}
+
+function compose(a,key,opts={}){let reviewed=null;const draft=key==='citizen'?a.residentDraft:null;let m=draft||mailTemplate(a,key,opts),external=['uk','omsu','prescription'].includes(key);let subject=m.subject,body=m.body;if(external){subject=sanitize(subject,citizen(a));body=sanitize(body,citizen(a))}modal(`Письмо · ${typeName(key)}`,`<div class="callout"><strong>${ico(external?'shield':'mail')} ${external?'Обезличенный шаблон':'Шаблон ответа'}</strong>${external?'Исходные данные заявителя и его вложения не передаются автоматически. Проверьте текст и добавляйте только обезличенные вложения.':'Проверьте текст перед отправкой. Письмо будет сохранено в журнале, не отправлено на реальную почту.'}</div>${draft?'<details><summary>Подтверждённый отчёт инспектора</summary><p style="white-space:pre-wrap">'+esc(visit(draft.reportId)?.report?.text)+'</p></details>':''}${field('Получатель','to',m.to,'email','required')}${field('Тема','subject',subject,'text','required')}${textfield('Текст письма','body',body,10,'required')}${fileInput()}${external?'<div data-privacy-review aria-live="polite"></div>':''}`,external?'Проверить письмо':'Отправить в журнал',async(fd,form)=>{let mail={to:String(fd.get('to')).trim(),subject:String(fd.get('subject')).trim(),body:String(fd.get('body')).trim()};if(!mail.subject||!mail.body)throw Error('Заполните тему и текст.');let attachments;
+if(external){
+  const expected=org(a.recipients[key==='omsu'?'omsu':'uk'].orgId)?.email;
+  if(!expected||mail.to.toLowerCase()!==expected.toLowerCase()||db.citizens.some(c=>c.email?.toLowerCase()===mail.to.toLowerCase()))throw Error('Проверьте получателя: нужен служебный адрес организации из карточки дела.');
+  for(const [label,value] of [['Тема',mail.subject],['Текст письма',mail.body]]){
+    const risks=privacyRisks(value);
+    if(risks.length)throw Error(label+' — '+risks.join(', ')+'. Удалите или обезличьте эти сведения.');
+  }
+}
+const files=await collectFiles(form);
+attachments=[...(opts.attachments||[]),...files];
+if(key==='prescription'&&!attachments.length)throw Error('Прикрепите файл предписания.');
+if(external){
+  const signature=JSON.stringify([mail,attachments.map(f=>[f.name,f.data])]);
+  if(reviewed?.signature!==signature){
+    const bundle=await inspectExternalFiles(attachments);
+    reviewed={signature,attachments:bundle.prepared};
+    externalReview(form,mail,bundle);return;
+  }
+  if([...form.querySelectorAll('[data-privacy-review] input')].some(check=>!check.checked))throw Error('Проверьте текст и каждое вложение.');
+  attachments=reviewed.attachments;
+}
+saveLetter(a,key,mail,attachments);if(key==='uk'||key==='omsu'){let r=a.recipients[key];r.sentAt=today();r.dueAt=workDays(today(),3);r.response='pending';a.overdueNotified=false;updateFromReplies(a)}else if(key==='citizen'){if(draft){db.letters[0].reportId=draft.reportId;delete a.residentDraft}if(!draft||a.stage==='ready'){a.stage='closed';hist(a,'Обращение закрыто')}else hist(a,'Жителю зарегистрирован ответ по результату выезда')}else if(key==='notice'){let v=visit(opts.visit)||db.visits.find(v=>v.appealId===a.id&&v.kind==='initial'&&v.status==='planned');if(v)v.noticeSentAt=now()}else if(key==='prescription'){let p=opts.draft||presc(a);if(opts.draft)db.prescriptions.push(p);p.attachments=attachments;p.status='issued';a.notes=opts.notes||'';a.stage='prescribed';let v=visit(opts.visit);if(v){if(v.reportDraft){v.report=v.reportDraft;delete v.reportDraft}v.status='done';v.result='violation'}a.outcome='violation';hist(a,'Предписание выдано, срок до '+fmt(p.dueAt,true));notify('admin',a,'Выявлено нарушение. Инспектор выдал предписание.')}closeModal();commit('Письмо сохранено в журнале. Реальная отправка отключена.');if(opts.next){compose(a,opts.next)}},{icon:'send'});
+if(external)$('#modal-form').addEventListener('input',e=>{
+  if(e.target.closest('[data-privacy-review]'))return;
+  reviewed=null;
+  const error=$('#modal-error');error.textContent='';error.classList.remove('show');
+  e.currentTarget.querySelector('[data-privacy-review]').replaceChildren();
+  $('#modal-submit').textContent='Проверить письмо';
+});
+}
 function composeBoth(a){let pending=Object.keys(a.recipients).filter(k=>!a.recipients[k].sentAt);if(!pending.length)return toast('Оба запроса уже направлены.');compose(a,pending[0],{next:pending[1]})}
 function analyseReply(body,received){
   const text=body.toLowerCase().replaceAll('ё','е');
