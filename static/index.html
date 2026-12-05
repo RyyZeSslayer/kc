@@ -49,14 +49,12 @@
 }
 body { background: radial-gradient(ellipse at 98% 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 58%), var(--bg); }
 :focus-visible { outline-color: var(--focus); }
-.sidebar { color-scheme: dark; border-inline-end: 2px solid var(--accent); }
-.brand-icon, .nav-btn.active { color: #fff; background: var(--accent); box-shadow: 0 5px 18px #0003; }
+.brand-icon { color: #fff; background: var(--accent); box-shadow: 0 5px 18px #0003; }
 .brand-icon { border-radius: 9px; }
 .brand strong { color: #fff; font-weight: 850; }
-.brand small, .sidebar-bottom, .role label, .nav-title { color: var(--nav-muted); }
-.role, .role select, .nav-btn:hover:not(.active) { background: var(--nav-control); border-color: var(--nav-border); }
+.section-nav .nav-btn:hover:not([aria-current]) { background: var(--nav); }
 .nav-btn { color: var(--nav-muted); }
-.nav-count, .nav-btn.active .nav-count { background: #0004; color: #fff; }
+.nav-count { background: #0004; color: #fff; }
 .topbar, .modal-head, .modal, .search, .control, .field :is(input, select, textarea), .btn, .timeline-dot { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .topbar { border-bottom: 2px solid var(--accent); }
 .top-right { min-width: 0; }
@@ -82,6 +80,43 @@ body { background: radial-gradient(ellipse at 98% 0, color-mix(in srgb, var(--ac
   .topbar { gap: 8px; }
   .top-right .sync-status { display: none; }
 }
+.app { display: block; }
+.topbar {
+  height: auto;
+  min-height: 72px;
+  padding: 10px clamp(12px, 2vw, 32px);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  background: var(--nav);
+  color: #fff;
+}
+.topbar .brand { padding: 0; gap: 12px; }
+.topbar .brand strong { font-size: 24px; }
+.section-nav, .topbar .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
+.section-nav { padding: 4px; background: var(--nav-control); border: 1px solid var(--nav-border); border-radius: 10px; }
+.section-nav .nav-btn { width: auto; margin: 0; min-height: 40px; padding: 8px 11px; }
+.section-nav .nav-btn[aria-current="page"] { color: #fff; background: var(--accent); }
+.topbar .top-right { margin-inline-start: auto; gap: 8px; }
+.topbar :is(select, .btn) {
+  min-height: 40px;
+  max-width: 100%;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  background: var(--nav-control);
+  color: #fff;
+  padding: 8px 10px;
+}
+.topbar select { color-scheme: dark; }
+.topbar .sync-status { color: var(--nav-muted); }
+.topbar .sync-status.bad { color: #ffaca8; }
+.topbar .sync-status.busy { color: #ffd28b; }
+.help-dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 24px; max-width: min(540px, 94vw); box-shadow: var(--shadow); }
+.help-dialog::backdrop { background: #070c18b3; }
+.help-dialog form { float: right; margin-inline-start: 16px; }
+@media (max-width: 800px) {
+  .topbar { position: static; }
+  .topbar .top-right { margin-inline-start: 0; }
+}
 </style>
 <script>
 (() => {
@@ -94,7 +129,12 @@ body { background: radial-gradient(ellipse at 98% 0, color-mix(in srgb, var(--ac
   }
 })();
 </script></head>
-<body><div class="app"><aside class="sidebar" id="sidebar"></aside><main class="main"><header class="topbar" id="topbar"></header><div id="sync-error" hidden></div><div class="content" id="content"><p>Подключение к базе данных…</p></div></main></div><div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal" id="modal"></div></div><div class="toast-area" id="toasts" aria-live="polite"></div><input type="file" id="import-file" accept=".json,application/json" class="hidden"><script>
+<body><div class="app"><header class="topbar" id="topbar"></header><main class="main"><div id="sync-error" hidden></div><div class="content" id="content"><p>Подключение к базе данных…</p></div></main></div><dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog"><button class="btn" type="submit">Закрыть</button></form>
+  <h2 id="help-title">Как пользоваться МРК</h2>
+  <p>Выберите кабинет в шапке. Администратор работает с обращениями и назначает инспекторов. Инспектор видит свои дела, выезды и календарь.</p>
+  <p>Откройте обращение из списка, чтобы увидеть его историю и доступные действия. Новые события появляются в разделе «Уведомления».</p>
+</dialog><div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal" id="modal"></div></div><div class="toast-area" id="toasts" aria-live="polite"></div><input type="file" id="import-file" accept=".json,application/json" class="hidden"><script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -123,8 +163,13 @@ function riskList(){return db.buildings.map(b=>{let as=db.appeals.filter(a=>a.bu
 function btn(label,action,attrs={},kind='',icon=''){return `<button type="button" class="btn ${kind}" data-action="${esc(action)}" ${Object.entries(attrs).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ')}>${icon?ico(icon):''}${esc(label)}</button>`}
 function field(label,name,value='',type='text',extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`};function textfield(label,name,value='',rows=5,extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><textarea id="f-${name}" name="${name}" rows="${rows}" ${extra}>${esc(value)}</textarea></div>`};function selectField(label,name,opts,selected='',extra=''){return `<div class="field"><label for="f-${name}">${esc(label)}</label><select id="f-${name}" name="${name}" ${extra}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`};function empty(msg,desc=''){return `<div class="empty">${ico('inbox')}<strong>${esc(msg)}</strong>${esc(desc)}</div>`};function panel(title,body,sub='',action=''){return `<section class="panel"><div class="panel-head"><div><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${action}</div>${body}</section>`};function head(title,subtitle,actions=''){return `<div class="page-head"><div><h1>${esc(title)}</h1><p class="sub">${esc(subtitle)}</p></div><div class="actions">${actions}</div></div>`}
 const pageNames={dashboard:'Обзор',appeals:'Обращения',houses:'Проблемные дома',directory:'Справочник инспекторов',visits:'Мои выезды',calendar:'Календарь',notifications:'Уведомления',letters:'Журнал писем',data:'Данные и настройки',detail:'Карточка обращения'};
-function nav(name,icon,count){return `<button class="nav-btn ${page===name?'active':''}" data-action="nav" data-page="${name}">${ico(icon)}${pageNames[name]}${count?`<span class="nav-count">${count}</span>`:''}</button>`}
-function renderSidebar(){let unread=db.notifications.filter(n=>n.recipient===roleKey()&&!n.read).length, todo=db.appeals.filter(a=>['new','overdue','needs_inspection','ready'].includes(status(a))).length;$('#sidebar').innerHTML=`<div class="brand"><div class="brand-icon">${ico('building',true)}</div><div><strong>МРК</strong><small>Калининградская область</small></div></div><div class="role"><label for="role-select">Рабочий кабинет</label><select id="role-select"><option value="admin" ${role==='admin'?'selected':''}>Администратор МРК</option><option value="inspector" ${role==='inspector'?'selected':''}>Инспектор МРК</option><option value="public" ${role==='public'?'selected':''}>Справочник инспекторов</option></select>${role==='inspector'?`<select id="inspector-select" aria-label="Выбрать инспектора">${db.inspectors.map(i=>`<option value="${esc(i.id)}" ${i.id===inspectorId?'selected':''}>${esc(i.name)} · ${esc(territory(i.territoryId)?.name)}</option>`).join('')}</select>`:''}</div><div class="nav-title">Рабочее пространство</div>${role==='admin'?nav('dashboard','grid')+nav('appeals','inbox',todo)+nav('houses','building')+nav('directory','users'):role==='inspector'?nav('dashboard','grid')+nav('visits','clipboard',db.appeals.filter(a=>a.inspectorId===inspectorId&&a.stage==='assigned').length)+nav('calendar','calendar')+nav('directory','users'):nav('directory','users')}${role!=='public'?`<div class="nav-title">Служебное</div>${nav('notifications','bell',unread)}${nav('letters','mail')}${nav('data','database')}`:''}<div class="sidebar-bottom"><span class="dot"></span>Единая система · v2.0<br>Калининградская область</div>`}
+function nav(name, icon, count) {
+  const active = page === name || (page === "detail" && detailReturn === name);
+  return `<button type="button" class="nav-btn" data-action="nav" data-page="${name}"${active ? ' aria-current="page"' : ""}>
+    ${ico(icon)}${pageNames[name]}${count ? `<span class="nav-count">${count}</span>` : ""}
+  </button>`;
+}
+
 function themeButton() {
   const dark = document.documentElement.dataset.theme === "dark";
   return `<button type="button" class="btn icon-only theme-toggle" data-action="theme"
@@ -142,7 +187,33 @@ function toggleTheme() {
   $(".theme-toggle").focus();
 }
 
-function renderTopbar(){let name=role==='admin'?'Администратор МРК':role==='inspector'?(inspector(inspectorId)?.name||'Инспектор'):'Просмотр справочника';$('#topbar').innerHTML=`<div class="actions">${btn('','mobile',{},'icon-only mobile-toggle','menu')}<div class="crumb">Рабочее пространство / <strong>${esc(pageNames[page])}</strong></div></div><div class="top-right"><span id="sync-status" class="sync-status">SQLite · онлайн</span>${role!=='public'?btn('','nav',{page:'notifications'},'icon-only','bell'):''}<div class="avatar">${esc(name.split(' ').map(x=>x[0]).slice(0,2).join(''))}</div><span class="user-name">${esc(name)}</span>${themeButton()}</div>`}
+function renderTopbar() {
+  const unread = db.notifications.filter(n => n.recipient === roleKey() && !n.read).length;
+  const todo = db.appeals.filter(a => ["new", "overdue", "needs_inspection", "ready"].includes(status(a))).length;
+  const unplanned = db.appeals.filter(a => a.inspectorId === inspectorId && a.stage === "assigned").length;
+  const primary = role === "admin"
+    ? nav("dashboard", "grid") + nav("appeals", "inbox", todo) + nav("houses", "building")
+    : role === "inspector" ? nav("dashboard", "grid") + nav("visits", "clipboard", unplanned) + nav("calendar", "calendar") : "";
+  const inspectorOptions = role === "inspector" ? `<select id="inspector-select" aria-label="Инспектор">
+    ${db.inspectors.map(i => `<option value="${esc(i.id)}" ${i.id === inspectorId ? "selected" : ""}>${esc(i.name)} · ${esc(territory(i.territoryId)?.name)}</option>`).join("")}
+  </select>` : "";
+  $("#topbar").innerHTML = `
+    <div class="brand"><div class="brand-icon">${ico("building", true)}</div><strong>МРК</strong></div>
+    <nav class="section-nav" aria-label="Разделы">${primary}${nav("directory", "users")}
+      ${role !== "public" ? nav("notifications", "bell", unread) + nav("letters", "mail") + nav("data", "database") : ""}
+    </nav>
+    <div class="top-right">
+      <select id="role-select" aria-label="Рабочий кабинет">
+        <option value="admin" ${role === "admin" ? "selected" : ""}>Администратор МРК</option>
+        <option value="inspector" ${role === "inspector" ? "selected" : ""}>Инспектор МРК</option>
+        <option value="public" ${role === "public" ? "selected" : ""}>Справочник инспекторов</option>
+      </select>
+      ${inspectorOptions}
+      ${themeButton()}
+      ${btn("Как пользоваться", "help", {}, "", "info")}
+      <span id="sync-status" class="sync-status">SQLite · онлайн</span>
+    </div>`;
+}
 function stat(label,num,foot,icon,kind='',action='',attrs={}){return `<${action?'button':'div'} ${action?`type="button" data-action="${action}" ${Object.entries(attrs).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ')}`:''} class="stat"><div class="stat-top"><span>${esc(label)}</span><span class="stat-icon ${kind}">${ico(icon)}</span></div><div class="stat-num">${num}</div><div class="stat-foot">${esc(foot)}</div></${action?'button':'div'}>`}
 function tableAppeals(as,compact=false){if(!as.length)return empty('Нет обращений','Измените фильтры или добавьте обращение.');return `<div class="table-wrap"><table><thead><tr><th>Обращение</th><th>Адрес / проблема</th><th>Статус</th>${compact?'':'<th>Срок / инспектор</th><th>Источник</th>'}<th></th></tr></thead><tbody>${as.map(a=>`<tr class="clickable" data-action="open" data-id="${esc(a.id)}"><td class="nowrap"><div class="main-cell">${esc(a.id)}</div><span class="secondary-cell">${fmt(a.createdAt,true)}</span></td><td><div class="main-cell">${esc(addr(a))}</div><span class="secondary-cell">${esc(a.category)} · ${esc(territory(building(a)?.territoryId)?.name)}</span></td><td>${badge(status(a))}</td>${compact?'':`<td class="nowrap">${esc(deadlineLabel(a))}<span class="secondary-cell">${esc(inspector(a.inspectorId)?.name||'Не назначен')}</span></td><td>${esc(a.source)}</td>`}<td>${btn('Открыть','open',{id:a.id},'small link','right')}</td></tr>`).join('')}</tbody></table></div>`}
 function deadlineLabel(a){if(assigned(a)){if(['prescribed','recheck_scheduled'].includes(a.stage))return 'Предп. до '+fmt(presc(a)?.dueAt);return 'КНМ до '+fmt(a.knmDue)}if(['waiting','overdue'].includes(status(a))){let d=Object.values(a.recipients).filter(r=>r.response==='pending'&&r.dueAt).map(r=>r.dueAt).sort()[0];return d?'Ответ до '+fmt(d):'—'}return '—'}
@@ -170,8 +241,8 @@ function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMon
 function renderNotifications(){let ns=db.notifications.filter(n=>n.recipient===roleKey()).sort((a,b)=>b.at.localeCompare(a.at));return head('Уведомления','События, требующие вашего внимания',btn('Отметить все прочитанными','read-all',{},'','check'))+panel('Входящие',notificationList(ns),`${ns.filter(n=>!n.read).length} непрочитанных`)}
 function renderLetters(){let ls=db.letters.filter(l=>role==='admin'||appeal(l.appealId)?.inspectorId===inspectorId).sort((a,b)=>b.sentAt.localeCompare(a.sentAt));return head('Журнал писем','История исходящих писем и вложений · регистрация без SMTP')+panel('Исходящие',ls.length?`<div class="table-wrap"><table><thead><tr><th>Письмо</th><th>Получатель</th><th>Тип</th><th>Дата</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr class="clickable" data-action="letter-view" data-id="${esc(l.id)}"><td><div class="main-cell">${esc(l.subject)}</div><span class="secondary-cell">${esc(l.appealId)}</span></td><td>${esc(l.to)}</td><td><span class="badge teal">${esc(typeName(l.type))}</span></td><td class="nowrap">${stamp(l.sentAt)}</td><td>${btn('Открыть','letter-view',{id:l.id},'small link','right')}</td></tr>`).join('')}</tbody></table></div>`:empty('Пока нет писем'),`${ls.length} записей · реальная отправка отключена`)}
 function renderData(){return head('Данные и настройки','Централизованное хранение · SQLite')+`<div class="hero"><div class="hero-left"><div class="hero-icon">${ico('database',true)}</div><div><h2>Единая база данных</h2><p>Обращения, выезды и история действий сохраняются на сервере. Версия данных: ${revision}.</p></div></div>${btn('Выгрузить JSON','export',{},'primary','download')}</div><div class="settings-grid">${panel('Реестр',`<div class="panel-body"><div class="details-grid"><div><p class="section-title">Обращения</p><div class="field-value">${db.appeals.length}</div></div><div><p class="section-title">Инспекторы</p><div class="field-value">${db.inspectors.length}</div></div><div><p class="section-title">Дома</p><div class="field-value">${db.buildings.length}</div></div><div><p class="section-title">Письма</p><div class="field-value">${db.letters.length}</div></div></div><p>Изменения записываются автоматически. При конфликте версий приложение предупреждает пользователя.</p>${btn('Обновить данные','reload-server',{},'','refresh')}</div>`)}${panel('Резервное копирование',`<div class="panel-body"><p>Выгрузка JSON позволяет сохранить текущий реестр. Восстановление исходного набора выполняется администратором сервера.</p>${btn('Выгрузить JSON','export',{},'','download')}</div>`)}${panel('О системе',`<div class="panel-body"><p>• Все ФИО, адреса, контакты и организации в исходном наборе вымышленные.<br>• Исходящие письма регистрируются в журнале; SMTP и внешние сервисы ещё не подключены.<br>• Сроки считаются по будням без официальных праздников; 30 к.д. — от передачи инспектору.<br>• Шаблоны, рейтинг риска и планирование реализованы локальными алгоритмами. Маршруты основаны на условных координатах.</p></div>`)}${panel('Доступ и защита данных',`<div class="panel-body"><p>Доступ к приложению ограничивается общим паролем сервера. Выбор роли не является полноценным разграничением прав. Используйте исключительно вымышленные персональные данные. Внешние письма формируются из обезличенного текста, вложения требуют ручной проверки.</p></div>`)}</div>`}
-function render(){if(ensureDeadlines())persist();renderSidebar();renderTopbar();let views={dashboard:renderDashboard,appeals:renderAppeals,houses:renderHouses,directory:renderDirectory,detail:renderDetail,visits:renderVisits,calendar:renderCalendar,notifications:renderNotifications,letters:renderLetters,data:renderData};$('#content').innerHTML=views[page]();syncIndicator();}
-function go(p){page=p;detailId=null;$('#sidebar').classList.remove('mobile-open');render();window.scrollTo(0,0)}function openAppeal(id){let a=appeal(id);if(!a||(role==='inspector'&&a.inspectorId!==inspectorId)||role==='public'){toast('Обращение недоступно в этой роли.',true);return}if(page!=='detail')detailReturn=page;page='detail';detailId=id;render();window.scrollTo(0,0)}
+function render(){if(ensureDeadlines())persist();renderTopbar();let views={dashboard:renderDashboard,appeals:renderAppeals,houses:renderHouses,directory:renderDirectory,detail:renderDetail,visits:renderVisits,calendar:renderCalendar,notifications:renderNotifications,letters:renderLetters,data:renderData};$('#content').innerHTML=views[page]();syncIndicator();}
+function go(p){page=p;detailId=null;render();window.scrollTo(0,0)}function openAppeal(id){let a=appeal(id);if(!a||(role==='inspector'&&a.inspectorId!==inspectorId)||role==='public'){toast('Обращение недоступно в этой роли.',true);return}if(page!=='detail')detailReturn=page;page='detail';detailId=id;render();window.scrollTo(0,0)}
 function modal(title,body,submitLabel,onSubmit,opts={}){closeModal();currentModal={onSubmit};$('#modal').innerHTML=`<div class="modal-head"><h2 id="modal-title">${esc(title)}</h2>${btn('','close-modal',{},'icon-only','close')}</div><form id="modal-form"><div class="modal-body"><div id="modal-error" class="modal-error" role="alert"></div>${body}</div><div class="modal-foot">${btn(submitLabel?'Отмена':'Закрыть','close-modal')}${submitLabel?`<button class="btn primary" id="modal-submit" type="submit">${opts.icon?ico(opts.icon):''}${esc(submitLabel)}</button>`:''}</div></form>`;$('#modal-bg').classList.add('open');setTimeout(()=>$('#modal')?.querySelector('input:not([type=hidden]),textarea,select,button')?.focus(),20);$('#modal-form').addEventListener('submit',async e=>{e.preventDefault();if(!currentModal?.onSubmit)return;let fn=currentModal.onSubmit,form=e.currentTarget,button=$('#modal-submit');if(button)button.disabled=true;try{await fn(new FormData(form),form)}catch(err){modalError(err.message||String(err))}finally{if(button&&button.isConnected)button.disabled=false}})}
 function modalError(msg){let e=$('#modal-error');if(e){e.textContent=msg;e.classList.add('show');e.scrollIntoView({block:'nearest'})}else toast(msg,true)}function closeModal(){if(modalCleanup){modalCleanup();modalCleanup=null}currentModal=null;$('#modal-bg').classList.remove('open');$('#modal').innerHTML=''}
 function readFile(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Не удалось прочитать файл.'));r.readAsDataURL(f)})}
@@ -228,7 +299,7 @@ function refreshSearch(id,sel){let old=$('#'+id),pos=old.selectionStart;render()
 
 document.addEventListener('input',e=>{if(e.target.id==='appeal-q'){filters.q=e.target.value;refreshSearch('appeal-q')}if(e.target.id==='directory-q'){directoryQ=e.target.value;refreshSearch('directory-q')}});
 document.addEventListener('change',e=>{let el=e.target;switch(el.id){case 'role-select':role=el.value;go(role==='public'?'directory':'dashboard');break;case 'inspector-select':inspectorId=el.value;go('dashboard');break;case 'stage-filter':filters.stage=el.value;render();break;case 'territory-filter':filters.territory=el.value;filters.building='all';render();break;case 'visit-filter':visitFilter=el.value;render();break}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(currentModal)closeModal();else $('#sidebar').classList.remove('mobile-open')}});$('#modal-bg').addEventListener('click',e=>{if(e.target===$('#modal-bg'))closeModal()});
-document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(!el)return;let d=el.dataset,a=d.id?appeal(d.id):null;try{switch(d.action){case 'theme':toggleTheme();break;case 'nav':go(d.page);break;case 'mobile':$('#sidebar').classList.toggle('mobile-open');break;case 'open':openAppeal(d.id);break;case 'back':go(detailReturn==='detail'?(role==='admin'?'appeals':'visits'):detailReturn);break;case 'filter':filters={q:'',stage:d.stage,territory:'all',building:'all'};go('appeals');break;case 'clear-filters':filters={q:'',stage:'all',territory:'all',building:'all'};render();break;case 'house':filters={q:'',stage:'all',territory:'all',building:d.id};go('appeals');break;case 'new':newAppeal();break;case 'close-modal':closeModal();break;case 'compose-both':composeBoth(a);break;case 'compose':compose(a,d.key);break;case 'compose-citizen':compose(a,'citizen');break;case 'compose-notice':compose(a,'notice',{visit:d.visit});break;case 'simulate-reply':simulateReply(a,d.key);break;case 'expire':expire(a);break;case 'assign':assignModal(a);break;case 'balance':balancePreview();break;case 'switch-inspector':role='inspector';inspectorId=d.id;go('dashboard');break;case 'schedule':scheduleModal(a,null,d.visit||null);break;case 'choose-schedule':chooseSchedule();break;case 'calendar-day':chooseSchedule(d.date);break;case 'smart':smartPlan();break;case 'month':calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+Number(d.delta),1);render();break;case 'today':calendarDate=parseDate(today());render();break;case 'visit-filter':visitFilter=d.filter;go('visits');break;case 'result':resultModal(visit(d.id));break;case 'notice-open':{let n=by(db.notifications,d.id);n.read=true;persist();render();openAppeal(n.appealId);break}case 'read':by(db.notifications,d.id).read=true;commit();break;case 'read-all':db.notifications.filter(n=>n.recipient===roleKey()).forEach(n=>n.read=true);commit('Уведомления отмечены прочитанными.');break;case 'letter-view':letterView(by(db.letters,d.id));break;case 'download-attachment':downloadAttachment(d.file);break;case 'export':download('database.json',JSON.stringify(db,null,2));toast('JSON подготовлен к скачиванию.');break;case 'retry-save':if(!conflict&&storageError&&!pending){storageError=false;syncError='';persist('Изменения сохранены.')}break;case 'reload-server':if(pending){toast('Дождитесь сохранения.',true);break}if(!storageError||confirm('Несохранённые изменения будут потеряны. Обновить данные?')){storageError=false;location.reload()}break;}}catch(err){console.error(err);toast(err.message||'Ошибка действия',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentModal)closeModal()});$('#modal-bg').addEventListener('click',e=>{if(e.target===$('#modal-bg'))closeModal()});
+document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(!el)return;let d=el.dataset,a=d.id?appeal(d.id):null;try{switch(d.action){case 'theme':toggleTheme();break;case 'nav':go(d.page);break;case 'help':$('#help-dialog').showModal();break;case 'open':openAppeal(d.id);break;case 'back':go(detailReturn==='detail'?(role==='admin'?'appeals':'visits'):detailReturn);break;case 'filter':filters={q:'',stage:d.stage,territory:'all',building:'all'};go('appeals');break;case 'clear-filters':filters={q:'',stage:'all',territory:'all',building:'all'};render();break;case 'house':filters={q:'',stage:'all',territory:'all',building:d.id};go('appeals');break;case 'new':newAppeal();break;case 'close-modal':closeModal();break;case 'compose-both':composeBoth(a);break;case 'compose':compose(a,d.key);break;case 'compose-citizen':compose(a,'citizen');break;case 'compose-notice':compose(a,'notice',{visit:d.visit});break;case 'simulate-reply':simulateReply(a,d.key);break;case 'expire':expire(a);break;case 'assign':assignModal(a);break;case 'balance':balancePreview();break;case 'switch-inspector':role='inspector';inspectorId=d.id;go('dashboard');break;case 'schedule':scheduleModal(a,null,d.visit||null);break;case 'choose-schedule':chooseSchedule();break;case 'calendar-day':chooseSchedule(d.date);break;case 'smart':smartPlan();break;case 'month':calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+Number(d.delta),1);render();break;case 'today':calendarDate=parseDate(today());render();break;case 'visit-filter':visitFilter=d.filter;go('visits');break;case 'result':resultModal(visit(d.id));break;case 'notice-open':{let n=by(db.notifications,d.id);n.read=true;persist();render();openAppeal(n.appealId);break}case 'read':by(db.notifications,d.id).read=true;commit();break;case 'read-all':db.notifications.filter(n=>n.recipient===roleKey()).forEach(n=>n.read=true);commit('Уведомления отмечены прочитанными.');break;case 'letter-view':letterView(by(db.letters,d.id));break;case 'download-attachment':downloadAttachment(d.file);break;case 'export':download('database.json',JSON.stringify(db,null,2));toast('JSON подготовлен к скачиванию.');break;case 'retry-save':if(!conflict&&storageError&&!pending){storageError=false;syncError='';persist('Изменения сохранены.')}break;case 'reload-server':if(pending){toast('Дождитесь сохранения.',true);break}if(!storageError||confirm('Несохранённые изменения будут потеряны. Обновить данные?')){storageError=false;location.reload()}break;}}catch(err){console.error(err);toast(err.message||'Ошибка действия',true)}});
 startApp();window.addEventListener('focus',()=>refreshServer());setInterval(()=>{if(started&&!currentModal&&!storageError){if(ensureDeadlines()){persist();render()}else refreshServer()}},30000);
 </script></body></html>
