@@ -169,6 +169,15 @@ select[hidden] { display: none; }
   .topbar [data-picker="section-select"] { flex: 1 1 95px; }
   .topbar .top-right { flex: 0 1 auto; }
 }
+
+[data-theme="dark"] .callout {background:#203331;color:#d4ede6;border-color:#395952}
+[data-theme="dark"] .callout.warn {background:#352f25;color:#ffe1a3;border-color:#68563a}
+[data-theme="dark"] .callout.danger {background:#392a31;color:#ffc8c3;border-color:#66414a}
+.notification-feed {display:grid;gap:8px;min-width:0}
+.notification-feed .list-row {box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px;border:1px solid var(--line);border-inline-start-width:3px;border-radius:8px;min-width:0}
+.notification-feed .notification-new {border-inline-start-color:var(--blue)}
+.notification-feed .list-content {min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.notification-feed .list-row{grid-template-columns:auto minmax(0,1fr)}.notification-feed .list-row>button{grid-column:2;justify-self:start}}
 </style>
 <script>
 (() => {
@@ -479,7 +488,7 @@ function streetStatsTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Улица</th><th>Дома с обращениями</th><th>Обращения</th><th>Активные</th></tr></thead>
     <tbody>${rows.map(row => `<tr><td>${esc(row.name)}</td><td>${row.houses.size}</td><td>${row.total}</td><td>${row.open}</td></tr>`).join("")}</tbody></table></div>`;
 }
-function notificationList(ns,compact=false){if(!ns.length)return empty('Нет уведомлений','Новые события появятся здесь.');return `<div class="panel-body">${ns.map(n=>`<div class="list-row ${!n.read?'notification-new':''}"><span class="list-icon ${n.text.includes('истёк')?'red':''}">${ico(n.text.includes('истёк')?'alert':'bell')}</span><div class="list-content"><strong>${esc(n.text)}</strong><p>${esc(n.appealId)} · ${stamp(n.at)}</p>${role==='admin'||appeal(n.appealId)?.inspectorId===inspectorId?btn('Открыть обращение','notice-open',{id:n.id},'small link','arrow'):'<span class="muted small-text">Передано другому инспектору</span>'}</div>${!compact&&!n.read?btn('Прочитано','read',{id:n.id},'small'):''}</div>`).join('')}</div>`}
+function notificationList(ns,compact=false){if(!ns.length)return empty('Нет уведомлений','Новые события появятся здесь.');return `<div class="panel-body notification-feed">${ns.map(n=>`<div class="list-row ${!n.read?'notification-new':''}"><span class="list-icon ${n.text.includes('истёк')?'red':''}">${ico(n.text.includes('истёк')?'alert':'bell')}</span><div class="list-content"><strong>${esc(n.text)}</strong><p>${esc(n.appealId)} · ${stamp(n.at)}</p>${role==='admin'||appeal(n.appealId)?.inspectorId===inspectorId?btn('Открыть обращение','notice-open',{id:n.id},'small link','arrow'):'<span class="muted small-text">Передано другому инспектору</span>'}</div>${!compact&&!n.read?btn('Прочитано','read',{id:n.id},'small'):''}</div>`).join('')}</div>`}
 function prepareResidentReplies(){
   let changed=false;
   for(const a of db.appeals){
